@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Aurad Darul Hukumaini - أوراد الحكومين</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Amiri, Scheherazade New, Aref Ruqaa, Reem Kufi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            amiri: ['"Amiri"', 'serif'],
+            scheherazade: ['"Scheherazade New"', 'serif'],
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            kufi: ['"Reem Kufi"', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#EEF4FF',
+              100: '#DCE8FF',
+              500: '#2563EB',
+              600: '#1D56C8',
+              700: '#1744A1',
+              800: '#133782',
+              900: '#0F2A63',
+            },
+            gold: {
+              100: '#FEF6E4',
+              400: '#F2BE5C',
+              500: '#E5A93C',
+              600: '#C98E24',
+            },
+            kitab: {
+              dark: '#3B2C1D',
+              darker: '#281D13',
+              border: '#B89052',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+            'nav': '0 -4px 25px rgba(15, 23, 42, 0.08)',
+            'book': '0 20px 35px -10px rgba(40, 29, 19, 0.35), 0 8px 15px -6px rgba(40, 29, 19, 0.2)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F6F8FB;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .dark body {
+      background-color: #0B1120;
+    }
+
+    /* Arabic Text Styling */
+    .arabic-text {
+      direction: rtl;
+      text-align: right;
+      word-spacing: 2px;
+      transition: font-size 0.2s ease, line-height 0.2s ease;
+    }
+
+    .font-style-amiri .arabic-text { font-family: 'Amiri', serif; }
+    .font-style-scheherazade .arabic-text { font-family: 'Scheherazade New', serif; }
+
+    /* Asmaul Husna Calligraphic Fonts */
+    .asma-font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .asma-font-amiri { font-family: 'Amiri', serif; }
+    .asma-font-kufi { font-family: 'Reem Kufi', sans-serif; }
+
+    /* Font size presets */
+    .arab-size-sm .arabic-text { font-size: 1.35rem; line-height: 2.35; }
+    .arab-size-md .arabic-text { font-size: 1.65rem; line-height: 2.55; }
+    .arab-size-lg .arabic-text { font-size: 1.95rem; line-height: 2.75; }
+    .arab-size-xl .arabic-text { font-size: 2.30rem; line-height: 2.95; }
+
+    /* Custom Scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Classic Kitab Cover Pattern */
+    .kitab-cover-bg {
+      background: linear-gradient(145deg, #4A3826 0%, #342619 55%, #261B11 100%);
+      position: relative;
+    }
+    .kitab-cover-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(229, 169, 60, 0.08) 1px, transparent 1px);
+      background-size: 12px 12px;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .kitab-spine {
+      background: linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(255,255,255,0.08) 35%, rgba(0,0,0,0.2) 70%, transparent 100%);
+    }
+
+    /* Subtle Islamic geometric pattern overlay for Asmaul Husna cards */
+    .asma-pattern {
+      background-image: radial-gradient(currentColor 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    /* Tasbih Ripple & Pulse */
+    @keyframes tapPulse {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    .tap-animate { animation: tapPulse 0.18s ease-out; }
+
+    /* Welcome Floating Modal Animations */
+    @keyframes welcomeBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes welcomeCardFloatIn {
+      0% { opacity: 0; transform: translateY(24px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    .welcome-backdrop-enter { animation: welcomeBackdropIn 0.35s ease-out forwards; }
+    .welcome-card-enter { animation: welcomeCardFloatIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .welcome-float-badge { animation: subtleFloat 3.6s ease-in-out infinite; }
+    .welcome-shimmer { animation: shimmerSweep 3.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 arab-size-md font-style-amiri antialiased selection:bg-royal-600 selection:text-white">
+
+  <!-- App Shell Container -->
+  <div id="app" class="max-w-lg mx-auto min-h-screen bg-[#F6F8FB] dark:bg-[#0B1120] relative pb-28 shadow-sm transition-colors duration-200">
+    
+    <!-- TOP HEADER BAR -->
+    <header class="sticky top-0 z-30 bg-[#F6F8FB]/90 dark:bg-[#0B1120]/90 backdrop-blur-md px-4 pt-3.5 pb-2.5 flex items-center justify-between border-b border-slate-200/50 dark:border-slate-800/60">
+      <!-- Left Circular Button -->
+      <button id="headerLeftBtn" onclick="handleLeftHeaderAction()" aria-label="Kembali atau Tema" class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 shadow-soft border border-slate-100 dark:border-slate-700 flex items-center justify-center text-royal-600 dark:text-royal-400 active:scale-95 transition">
+        <i id="headerLeftIcon" data-lucide="moon" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Center Brand Title -->
+      <div onclick="switchTab('beranda')" class="flex items-center gap-2 cursor-pointer select-none">
+        <div class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-royal-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+        </div>
+        <div class="tracking-tight font-extrabold text-[15px] sm:text-base uppercase flex items-center gap-1">
+          <span class="text-slate-900 dark:text-white">AURAD</span>
+          <span class="text-gold-500">HUKUMAINI</span>
+        </div>
+      </div>
+
+      <!-- Right Action Button (Search Only) -->
+      <button onclick="openSearchModal()" aria-label="Cari Amalan" class="w-11 h-11 rounded-full bg-white dark:bg-slate-800 shadow-soft border border-slate-100 dark:border-slate-700 flex items-center justify-center text-royal-600 dark:text-royal-400 active:scale-95 transition">
+        <i data-lucide="search" class="w-5 h-5"></i>
+      </button>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main id="mainContent" class="px-4 pt-3">
+      
+      <!-- ==================== VIEW 1: BERANDA ==================== -->
+      <section id="view-beranda" class="space-y-5">
+        
+        <!-- Classic Book Cover Showcase -->
+        <div class="flex flex-col items-center pt-2 pb-1">
+          <div onclick="openChapter(0)" class="cursor-pointer group relative w-44 sm:w-48 h-60 sm:h-64 rounded-r-xl rounded-l-md kitab-cover-bg shadow-book border border-[#6E5338] flex flex-col justify-between p-3.5 transition-transform duration-300 group-hover:-translate-y-1">
+            <!-- Book Spine Effect -->
+            <div class="kitab-spine absolute left-0 top-0 bottom-0 w-3.5 rounded-l-md"></div>
+            
+            <!-- Gold Ribbon Bookmark -->
+            <div class="absolute -top-0.5 right-4 w-3.5 h-8 bg-gradient-to-b from-gold-400 to-gold-600 shadow-md" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);"></div>
+
+            <!-- Inner Gold Double Border -->
+            <div class="w-full h-full border border-gold-500/50 rounded-r-lg rounded-l-sm p-2.5 flex flex-col items-center justify-between relative">
+              <span class="text-[9px] tracking-[0.2em] uppercase text-gold-400/90 font-semibold self-end pr-3">WIRID & DOA</span>
+              
+              <!-- Dome / Mihrab Arch -->
+              <div class="w-full flex-1 my-1.5 border border-gold-500/60 rounded-t-full flex flex-col items-center justify-center px-2 text-center bg-black/15">
+                <p class="font-amiri text-gold-400 text-xl sm:text-2xl font-bold leading-snug drop-shadow" dir="rtl">أوراد الحكومين</p>
+                <div class="w-8 h-[1px] bg-gold-500/50 my-1.5"></div>
+                <p class="text-[10px] text-amber-100/90 font-medium leading-tight">Aurad Darul Hukumaini</p>
+              </div>
+
+              <div class="text-center">
+                <p class="text-[11px] font-bold text-white tracking-wide">Aurad Hukumaini</p>
+                <p class="text-[8px] tracking-widest uppercase text-gold-400/80 mt-0.5">MA'HAD DARUL HUKUMAINI</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Title & Arabic Subtitle -->
+          <div class="text-center mt-5 space-y-1">
+            <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Aurad Darul Hukumaini</h1>
+            <p class="font-amiri text-2xl text-slate-600 dark:text-slate-300" dir="rtl">أوراد الحكومين — معهد دار الحكومين</p>
+            <p class="text-sm font-semibold text-royal-600 dark:text-royal-400 pt-0.5">Kumpulan Wirid, Doa, Tawassul & Mars Santri</p>
+          </div>
+
+          <!-- Metadata Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3.5">
+            <span class="px-2.5 py-1 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-semibold">Wirid & Doa</span>
+            <span class="px-2.5 py-1 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-semibold">21 Bab</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">114 Surah</span>
+            <span class="px-2.5 py-1 rounded-full bg-gold-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-semibold">99 Asmaul Husna</span>
+          </div>
+
+          <!-- Primary Action Buttons (Baca Aurad & Al-Qur'an) -->
+          <div class="w-full grid grid-cols-2 gap-2.5 mt-5">
+            <button onclick="openChapter(0)" class="py-3.5 px-4 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm shadow-md shadow-royal-600/20 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Baca Aurad</span>
+            </button>
+            <button onclick="switchTab('quran')" class="py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-sm border border-slate-200/80 dark:border-slate-700 shadow-soft flex items-center justify-center gap-2 active:scale-[0.98] transition">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-royal-600"></i>
+              <span>Baca Al-Qur'an</span>
+            </button>
+          </div>
+
+          <!-- Featured Colorful Asmaul Husna Quick Banner -->
+          <button onclick="switchTab('asmaulhusna')" class="w-full mt-2.5 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-royal-600 text-white shadow-md shadow-teal-600/20 flex items-center justify-between active:scale-[0.99] transition group">
+            <div class="flex items-center gap-3 text-left">
+              <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-gold-400 shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-extrabold tracking-tight flex items-center gap-1.5">
+                  <span>99 Asmaul Husna</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/20 text-[9px] uppercase tracking-wider">Kaligrafi</span>
+                </p>
+                <p class="text-[11px] text-emerald-50/90">Kartu warna-warni, arti & dzikir indah</p>
+              </div>
+            </div>
+            <span class="asma-font-ruqaa text-xl text-gold-400 drop-shadow pr-1" dir="rtl">أَسْمَاءُ اللّٰهِ الْحُسْنَى</span>
+          </button>
+
+          <!-- Secondary Pill Buttons (21 Bab / Tasbih / Tersimpan) -->
+          <div class="w-full flex items-center justify-center gap-2 mt-2.5">
+            <button onclick="switchTab('katalog')" class="flex-1 py-2.5 px-3 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200/80 dark:border-slate-700 shadow-soft flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i data-lucide="list-ordered" class="w-4 h-4 text-royal-600"></i>
+              <span>21 Bab</span>
+            </button>
+            <button onclick="switchTab('tasbih')" class="flex-1 py-2.5 px-3 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200/80 dark:border-slate-700 shadow-soft flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i data-lucide="fingerprint" class="w-4 h-4 text-royal-600"></i>
+              <span>Tasbih</span>
+            </button>
+            <button onclick="switchTab('tersimpan')" class="flex-1 py-2.5 px-3 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200/80 dark:border-slate-700 shadow-soft flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i data-lucide="bookmark" class="w-4 h-4 text-royal-600"></i>
+              <span>Simpan (<span id="savedCountBadge">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card: Akses Cepat & Offline -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-[22px] p-5 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Akses Cepat & Offline</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">Siap Dibaca</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            Seluruh 21 bab amalan, 99 Asmaul Husna, wirid ba'da shalat, tawassul masyayikh, hingga Mars Santri tersimpan langsung di aplikasi untuk dibaca kapan saja.
+          </p>
+          <button onclick="continueLastRead()" class="w-full py-3 px-4 rounded-full bg-slate-50 dark:bg-slate-700/70 hover:bg-royal-50 dark:hover:bg-slate-700 text-royal-600 dark:text-royal-300 font-bold text-xs sm:text-sm border border-slate-200/70 dark:border-slate-600 flex items-center justify-center gap-2 transition">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span id="lastReadLabel">Mulai dari Qira'atul Fatihah</span>
+          </button>
+        </div>
+
+        <!-- Ringkasan Bab Amalan Pilihan di Beranda -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-[22px] p-5 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Bab Amalan Utama</h2>
+            <button onclick="switchTab('katalog')" class="text-xs font-bold text-royal-600 dark:text-royal-400 hover:underline">Lihat Semua (21)</button>
+          </div>
+          <div id="homeQuickChapters" class="space-y-2"></div>
+        </div>
+
+        <!-- Tentang Kitab Card -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-[22px] p-5 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-2.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Tentang Kitab Aurad</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Kitab <strong>Aurad Darul Hukumaini (أوراد الحكومين)</strong> merupakan panduan amalan harian, wirid setelah shalat fardhu dan sunnah, doa-doa menuntut ilmu, tawassul kepada para masyayikh Ma'had Darul Hukumaini serta pendiri Nahdlatul Wathan Maulana Syaikh TGKH. Muhammad Zainuddin Abdul Madjid.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 2: KATALOG / DAFTAR AMALAN ==================== -->
+      <section id="view-katalog" class="hidden space-y-4">
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Daftar Amalan</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pilih bab amalan, wirid, atau doa untuk dibaca</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold">21 Bab</span>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterCategory('all')" data-cat="all" class="cat-pill active px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-royal-600 text-white shadow-sm transition">Semua (21)</button>
+          <button onclick="filterCategory('harian')" data-cat="harian" class="cat-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition">Harian & Shalat</button>
+          <button onclick="filterCategory('ilmu')" data-cat="ilmu" class="cat-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition">Mengaji & Belajar</button>
+          <button onclick="filterCategory('bulanan')" data-cat="bulanan" class="cat-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition">Bulanan & Tahunan</button>
+          <button onclick="filterCategory('tawassul')" data-cat="tawassul" class="cat-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition">Tawassul & Mars</button>
+        </div>
+
+        <!-- Chapters List Container -->
+        <div id="chapterListContainer" class="space-y-2.5 pb-4"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: READER (HALAMAN BACA AMALAN) ==================== -->
+      <section id="view-reader" class="hidden space-y-4 pb-6">
+        <!-- Reader Top Info Card -->
+        <div class="bg-white dark:bg-slate-800 rounded-[22px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span id="readerBadge" class="px-2.5 py-0.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-[11px] font-bold">Bab 1</span>
+                <span id="readerCategoryTag" class="text-[11px] font-medium text-slate-400">Pembuka</span>
+              </div>
+              <h2 id="readerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">Judul Amalan</h2>
+              <p id="readerArabicTitle" class="font-amiri text-xl text-gold-600 dark:text-gold-400 font-bold" dir="rtl">عنوان</p>
+            </div>
+            
+            <!-- Bookmark & Font Quick Controls -->
+            <div class="flex flex-col items-end gap-2">
+              <button id="readerBookmarkBtn" onclick="toggleCurrentBookmark()" class="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-700 border border-slate-200/80 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-300 active:scale-90 transition" title="Simpan Amalan">
+                <i data-lucide="bookmark" class="w-5 h-5"></i>
+              </button>
+              <div class="flex items-center bg-slate-100 dark:bg-slate-700 rounded-full p-0.5 border border-slate-200/60 dark:border-slate-600">
+                <button onclick="stepFontSize(-1)" class="px-2 py-1 text-xs font-bold text-slate-600 dark:text-slate-200 hover:text-royal-600">A-</button>
+                <span class="text-[10px] text-slate-400">|</span>
+                <button onclick="stepFontSize(1)" class="px-2 py-1 text-xs font-bold text-slate-600 dark:text-slate-200 hover:text-royal-600">A+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reader Blocks Container -->
+        <div id="readerBlocksContainer" class="space-y-3.5"></div>
+
+        <!-- Previous / Next Chapter Navigation -->
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button id="prevChapterBtn" onclick="navigateChapter(-1)" class="py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm shadow-soft flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition">
+            <i data-lucide="arrow-left" class="w-4 h-4 text-royal-600"></i>
+            <span>Bab Sebelumnya</span>
+          </button>
+          <button id="nextChapterBtn" onclick="navigateChapter(1)" class="py-3.5 px-4 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-royal-600/20 flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition">
+            <span>Bab Berikutnya</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: TASBIH DIGITAL ==================== -->
+      <section id="view-tasbih" class="hidden space-y-4 pt-1 pb-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Tasbih Digital</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Penghitung dzikir & wirid interaktif</p>
+          </div>
+          <button onclick="resetTasbih()" class="px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <!-- Preset Dzikir Quick Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setTasbihPreset('Subhanallah', 'سُبْحَانَ اللهِ', 33)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold whitespace-nowrap hover:border-royal-500 transition">Subhanallah (33x)</button>
+          <button onclick="setTasbihPreset('Alhamdulillah', 'الْحَمْدُ لِلّٰهِ', 33)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold whitespace-nowrap hover:border-royal-500 transition">Alhamdulillah (33x)</button>
+          <button onclick="setTasbihPreset('Allahu Akbar', 'اَللهُ أَكْبَرُ', 33)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold whitespace-nowrap hover:border-royal-500 transition">Allahu Akbar (33x)</button>
+          <button onclick="setTasbihPreset('La Ilaha Illallah', 'لَا إِلٰهَ إِلَّا اللهُ', 100)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold whitespace-nowrap hover:border-royal-500 transition">Tahlil (100x)</button>
+          <button onclick="setTasbihPreset('Istighfar', 'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ', 100)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold whitespace-nowrap hover:border-royal-500 transition">Istighfar (100x)</button>
+          <button onclick="setTasbihPreset('Hasbunallah (\'Asyura)', 'حَسْبُنَا اللهُ وَنِعْمَ الوَكِيْلِ', 450)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold whitespace-nowrap hover:border-royal-500 transition">Hasbunallah (450x)</button>
+        </div>
+
+        <!-- Active Wirid Display Card -->
+        <div class="bg-white dark:bg-slate-800 rounded-[24px] p-5 shadow-soft border border-slate-100 dark:border-slate-700/80 text-center space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span id="tasbihWiridName" class="font-bold text-royal-600 dark:text-royal-400">Dzikir Umum</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">Putaran: <strong id="tasbihRounds">0</strong></span>
+          </div>
+
+          <p id="tasbihWiridArabic" class="font-amiri text-2xl sm:text-3xl text-slate-900 dark:text-white font-bold py-2 leading-relaxed" dir="rtl">سُبْحَانَ اللهِ وَبِحَمْدِهِ</p>
+
+          <!-- Target Selector -->
+          <div class="flex items-center justify-center gap-1.5 pt-1">
+            <span class="text-[11px] text-slate-400 mr-1">Target:</span>
+            <button onclick="setTasbihTarget(3)" data-target="3" class="target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700">3</button>
+            <button onclick="setTasbihTarget(7)" data-target="7" class="target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700">7</button>
+            <button onclick="setTasbihTarget(33)" data-target="33" class="target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-royal-600 text-white">33</button>
+            <button onclick="setTasbihTarget(100)" data-target="100" class="target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700">100</button>
+            <button onclick="setTasbihTarget(450)" data-target="450" class="target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700">450</button>
+            <button onclick="setTasbihTarget(1000)" data-target="1000" class="target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700">1000</button>
+          </div>
+        </div>
+
+        <!-- Big Circular Tap Button -->
+        <div class="flex flex-col items-center justify-center py-4">
+          <button id="tasbihTapBtn" onclick="incrementTasbih()" class="w-52 h-52 sm:w-56 sm:h-56 rounded-full bg-gradient-to-br from-royal-500 via-royal-600 to-royal-800 text-white shadow-xl shadow-royal-600/30 border-8 border-white dark:border-slate-800 flex flex-col items-center justify-center select-none active:scale-95 transition">
+            <span id="tasbihCountDisplay" class="text-5xl sm:text-6xl font-extrabold tracking-tight">0</span>
+            <span class="text-xs text-royal-100 font-semibold mt-1">dari <span id="tasbihTargetDisplay">33</span></span>
+            <span class="mt-3 px-3 py-1 rounded-full bg-white/15 text-[10px] uppercase tracking-widest font-bold">Ketuk Dzikir</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: TERSIMPAN (BOOKMARKS) ==================== -->
+      <section id="view-tersimpan" class="hidden space-y-4 pt-1">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Amalan Tersimpan</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Daftar wirid dan doa pilihan yang Anda tandai</p>
+        </div>
+
+        <div id="savedListContainer" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== VIEW 7: BACA AL-QUR'AN DIGITAL (114 SURAH) ==================== -->
+      <section id="view-quran" class="hidden space-y-4 pt-1 pb-6">
+        <div id="quranListView" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Al-Qur'an Digital</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">114 Surah lengkap dengan terjemahan Bahasa Indonesia</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">30 Juz</span>
+          </div>
+
+          <!-- Akses Cepat Surah Amalan Aurad -->
+          <div class="bg-white dark:bg-slate-800/90 rounded-[20px] p-3.5 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-2">
+            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Surah Utama dalam Aurad</p>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <button onclick="openSurah(1)" class="px-3 py-1.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold whitespace-nowrap hover:bg-royal-100 transition">1. Al-Fatihah</button>
+              <button onclick="openSurah(18)" class="px-3 py-1.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold whitespace-nowrap hover:bg-royal-100 transition">18. Al-Kahfi</button>
+              <button onclick="openSurah(36)" class="px-3 py-1.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold whitespace-nowrap hover:bg-royal-100 transition">36. Yasin</button>
+              <button onclick="openSurah(56)" class="px-3 py-1.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold whitespace-nowrap hover:bg-royal-100 transition">56. Al-Waqi'ah</button>
+              <button onclick="openSurah(67)" class="px-3 py-1.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold whitespace-nowrap hover:bg-royal-100 transition">67. Al-Mulk</button>
+              <button onclick="openSurah(112)" class="px-3 py-1.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-bold whitespace-nowrap hover:bg-royal-100 transition">112. Al-Ikhlas</button>
+            </div>
+          </div>
+
+          <!-- Search Surah Input -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="quranSearchInput" type="text" oninput="filterSurahList(this.value)" placeholder="Cari nama surah atau nomor (misal: Yasin, 36, Kahfi)..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-royal-500 shadow-soft" />
+          </div>
+
+          <!-- Surah List Container -->
+          <div id="quranSurahListContainer" class="space-y-2">
+            <div class="text-center py-8 text-xs text-slate-400">Memuat daftar 114 surah...</div>
+          </div>
+        </div>
+
+        <!-- Surah Reader View -->
+        <div id="quranReaderView" class="hidden space-y-4">
+          <div class="bg-gradient-to-br from-royal-700 to-royal-900 rounded-[22px] p-5 text-white shadow-md relative overflow-hidden">
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <div>
+                <span id="surahMetaBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-gold-400 text-[11px] font-bold">Makkiyah • 7 Ayat</span>
+                <h2 id="surahTitleLatin" class="text-xl font-extrabold mt-1.5">Al-Fatihah</h2>
+                <p id="surahTitleMeaning" class="text-xs text-royal-100">Pembukaan</p>
+              </div>
+              <div class="text-right">
+                <p id="surahTitleArabic" class="font-amiri text-3xl text-gold-400 font-bold" dir="rtl">الفاتحة</p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2 relative z-10">
+              <button onclick="toggleQuranTranslation()" id="toggleTransBtn" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="languages" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span id="toggleTransLabel">Terjemahan: Aktif</span>
+              </button>
+              <div class="flex items-center bg-white/15 rounded-full p-0.5">
+                <button onclick="stepFontSize(-1)" class="px-2.5 py-1 text-xs font-bold hover:text-gold-400">A-</button>
+                <span class="text-[10px] text-white/40">|</span>
+                <button onclick="stepFontSize(1)" class="px-2.5 py-1 text-xs font-bold hover:text-gold-400">A+</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="surahRelatedDoaBanner" class="hidden bg-gold-100 dark:bg-amber-900/30 border border-gold-400/60 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-amber-900 dark:text-amber-300" id="surahRelatedDoaTitle">Doa Setelah Membaca Surah</p>
+              <p class="text-[11px] text-amber-800/80 dark:text-amber-400/80 truncate">Tersedia di Kitab Aurad Darul Hukumaini</p>
+            </div>
+            <button id="surahRelatedDoaBtn" class="px-3.5 py-2 rounded-xl bg-royal-600 text-white text-xs font-bold shrink-0 shadow-sm active:scale-95 transition">
+              Baca Doa
+            </button>
+          </div>
+
+          <div id="surahBismillahBanner" class="bg-white dark:bg-slate-800 rounded-2xl py-3.5 px-4 text-center shadow-soft border border-slate-100 dark:border-slate-700/80">
+            <p class="font-amiri text-2xl sm:text-3xl text-slate-900 dark:text-white font-bold" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          </div>
+
+          <div id="quranAyatContainer" class="space-y-3"></div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button id="prevSurahBtn" onclick="navigateSurah(-1)" class="py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm shadow-soft flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-royal-600"></i>
+              <span>Surah Sebelumnya</span>
+            </button>
+            <button id="nextSurahBtn" onclick="navigateSurah(1)" class="py-3.5 px-4 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-royal-600/20 flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition">
+              <span>Surah Berikutnya</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 8: 99 ASMAUL HUSNA BERWARNA & KALIGRAFI ==================== -->
+      <section id="view-asmaulhusna" class="hidden space-y-4 pt-1 pb-6">
+        <!-- Header Hero Banner -->
+        <div class="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-emerald-700 via-teal-800 to-royal-900 p-5 text-white shadow-lg">
+          <div class="asma-pattern absolute inset-0 text-white/10 pointer-events-none"></div>
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-gold-400 text-[11px] font-bold tracking-wide">99 Nama Allah Yang Indah</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5 tracking-tight">Asmaul Husna</h2>
+              <p class="text-xs text-emerald-100/90 mt-0.5">Kaligrafi indah berwarna & makna mendalam</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="asma-font-ruqaa text-3xl sm:text-4xl text-gold-400 drop-shadow-md leading-tight" dir="rtl">أَسْمَاءُ اللّٰهِ<br/>الْحُسْنَى</p>
+            </div>
+          </div>
+
+          <!-- Calligraphy Style Selector & View Toggle -->
+          <div class="relative z-10 mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+            <!-- Font Choice Pills -->
+            <div class="flex items-center bg-black/20 rounded-full p-1 text-[11px]">
+              <button onclick="setAsmaFont('ruqaa')" data-asmafont="ruqaa" class="asma-font-pill px-2.5 py-1 rounded-full font-bold bg-white text-slate-900 shadow-sm transition">Ruq'ah</button>
+              <button onclick="setAsmaFont('amiri')" data-asmafont="amiri" class="asma-font-pill px-2.5 py-1 rounded-full font-semibold text-white/80 hover:text-white transition">Amiri</button>
+              <button onclick="setAsmaFont('kufi')" data-asmafont="kufi" class="asma-font-pill px-2.5 py-1 rounded-full font-semibold text-white/80 hover:text-white transition">Kufi</button>
+            </div>
+
+            <!-- Mode Toggle: Grid Kartu vs Mode Fokus Dzikir -->
+            <div class="flex items-center bg-black/20 rounded-full p-1 text-[11px]">
+              <button onclick="setAsmaViewMode('grid')" id="asmaModeGridBtn" class="px-2.5 py-1 rounded-full font-bold bg-gold-500 text-slate-950 flex items-center gap-1 transition">
+                <i data-lucide="layout-grid" class="w-3 h-3"></i> Grid
+              </button>
+              <button onclick="setAsmaViewMode('focus')" id="asmaModeFocusBtn" class="px-2.5 py-1 rounded-full font-semibold text-white/85 hover:text-white flex items-center gap-1 transition">
+                <i data-lucide="sparkles" class="w-3 h-3"></i> Fokus Dzikir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="asmaSearchInput" type="text" oninput="filterAsmaulHusna(this.value)" placeholder="Cari nomor (1-99), Arab, Latin (misal: Razzaq), atau arti..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 shadow-soft" />
+        </div>
+
+        <!-- SUBVIEW A: COLORFUL GRID CARDS -->
+        <div id="asmaGridContainer" class="grid grid-cols-2 gap-3">
+          <!-- Populated dynamically with 99 colorful calligraphic cards -->
+        </div>
+
+        <!-- SUBVIEW B: FULLSCREEN-LIKE FOCUS / DZIKIR MODE -->
+        <div id="asmaFocusContainer" class="hidden space-y-4">
+          <div id="asmaFocusCard" class="relative overflow-hidden rounded-[28px] p-6 shadow-lg border-2 transition-all duration-300 text-center space-y-4">
+            <div class="asma-pattern absolute inset-0 opacity-10 pointer-events-none"></div>
+            
+            <!-- Top Number & Copy -->
+            <div class="relative z-10 flex items-center justify-between">
+              <span id="asmaFocusNumber" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/80 dark:bg-slate-900/70 shadow-sm">#1 dari 99</span>
+              <button onclick="copyCurrentFocusAsma()" class="p-2 rounded-full bg-white/80 dark:bg-slate-900/70 shadow-sm active:scale-90 transition" title="Salin">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Huge Calligraphic Arabic -->
+            <div class="relative z-10 py-4">
+              <p id="asmaFocusArabic" class="asma-font-ruqaa text-6xl sm:text-7xl font-bold leading-relaxed drop-shadow-sm select-all" dir="rtl">الرَّحْمٰنُ</p>
+            </div>
+
+            <!-- Latin & Meaning -->
+            <div class="relative z-10 space-y-1.5">
+              <h3 id="asmaFocusLatin" class="text-2xl font-extrabold tracking-tight">Ar-Rahman</h3>
+              <p id="asmaFocusMeaning" class="text-sm font-bold opacity-90">Yang Maha Pengasih</p>
+              <p id="asmaFocusDesc" class="text-xs opacity-80 leading-relaxed max-w-sm mx-auto pt-1">Allah memiliki kasih sayang yang sangat luas meliputi seluruh makhluk-Nya di dunia tanpa terkecuali.</p>
+            </div>
+
+            <!-- Quick Dzikir Tap Counter inside Focus Card -->
+            <div class="relative z-10 pt-2">
+              <div class="inline-flex items-center gap-2 bg-white/85 dark:bg-slate-900/80 backdrop-blur-sm px-4 py-2 rounded-2xl shadow-sm">
+                <button onclick="tapFocusAsmaDzikir()" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                  <i data-lucide="fingerprint" class="w-4 h-4"></i>
+                  <span>Dzikir: <strong id="asmaFocusDzikirCount">0</strong> / <span id="asmaFocusDzikirTarget">33</span></span>
+                </button>
+                <button onclick="cycleFocusDzikirTarget()" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold" title="Ubah target (1x / 33x / 99x)">
+                  Target
+                </button>
+                <button onclick="resetFocusAsmaDzikir()" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30" title="Reset hitungan">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="navigateFocusAsma(-1)" class="py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm shadow-soft flex items-center justify-center gap-2 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-600"></i>
+              <span>Sebelumnya</span>
+            </button>
+            <button onclick="navigateFocusAsma(1)" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>Berikutnya</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: PENGATURAN / PROFIL ==================== -->
+      <section id="view-pengaturan" class="hidden space-y-4 pt-1">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Pengaturan Tampilan</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sesuaikan kenyamanan membaca tulisan Arab & tema</p>
+        </div>
+
+        <!-- Pintasan Amalan Tersimpan -->
+        <button onclick="switchTab('tersimpan')" class="w-full bg-white dark:bg-slate-800 rounded-[22px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80 flex items-center justify-between active:scale-[0.99] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center text-gold-600 dark:text-gold-400">
+              <i data-lucide="bookmark" class="w-5 h-5"></i>
+            </div>
+            <div class="text-left">
+              <p class="text-sm font-bold text-slate-800 dark:text-white">Amalan Tersimpan</p>
+              <p class="text-xs text-slate-400">Lihat daftar bab wirid yang ditandai</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </button>
+
+        <!-- Arabic Font Size Control -->
+        <div class="bg-white dark:bg-slate-800 rounded-[22px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-800 dark:text-white">Ukuran Huruf Arab</span>
+            <span id="fontSizeLabel" class="text-xs font-bold text-royal-600 dark:text-royal-400">Sedang</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="setArabicSize('sm')" data-size="sm" class="size-btn py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700">Kecil</button>
+            <button onclick="setArabicSize('md')" data-size="md" class="size-btn py-2.5 rounded-xl text-xs font-bold bg-royal-600 text-white border border-royal-600">Sedang</button>
+            <button onclick="setArabicSize('lg')" data-size="lg" class="size-btn py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700">Besar</button>
+            <button onclick="setArabicSize('xl')" data-size="xl" class="size-btn py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700">Ekstra</button>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-700">
+            <p class="arabic-text text-slate-900 dark:text-white font-normal" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ</p>
+          </div>
+        </div>
+
+        <!-- Arabic Font Family Control -->
+        <div class="bg-white dark:bg-slate-800 rounded-[22px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-3">
+          <span class="text-sm font-bold text-slate-800 dark:text-white block">Jenis Kaligrafi Arab</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="setArabicFont('amiri')" data-font="amiri" class="font-btn p-3 rounded-xl border-2 border-royal-600 bg-royal-50/50 dark:bg-royal-900/20 text-left">
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Amiri (Klasik Kitab)</p>
+              <p class="font-amiri text-xl text-royal-600 dark:text-royal-400 mt-1" dir="rtl">أوراد الحكومين</p>
+            </button>
+            <button onclick="setArabicFont('scheherazade')" data-font="scheherazade" class="font-btn p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left">
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Scheherazade New</p>
+              <p class="font-scheherazade text-xl text-slate-700 dark:text-slate-300 mt-1" dir="rtl">أوراد الحكومين</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <div class="bg-white dark:bg-slate-800 rounded-[22px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-royal-50 dark:bg-slate-700 flex items-center justify-center text-royal-600 dark:text-gold-400">
+              <i data-lucide="moon" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-800 dark:text-white">Mode Malam (Dark Mode)</p>
+              <p class="text-xs text-slate-400">Nyaman dibaca di masjid atau malam hari</p>
+            </div>
+          </div>
+          <button onclick="toggleDarkMode()" id="darkModeSwitch" class="w-12 h-7 rounded-full bg-slate-200 dark:bg-royal-600 p-1 transition-colors flex items-center">
+            <div id="darkModeKnob" class="w-5 h-5 rounded-full bg-white shadow-sm transform transition-transform dark:translate-x-5"></div>
+          </button>
+        </div>
+
+        <!-- Ma'had Identity Card -->
+        <div class="bg-gradient-to-br from-royal-700 to-royal-900 rounded-[22px] p-5 text-white shadow-md space-y-2">
+          <div class="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="landmark" class="w-4 h-4"></i>
+            <span>Identitas Kitab Digital</span>
+          </div>
+          <h3 class="text-base font-extrabold">Ma'had Darul Hukumaini</h3>
+          <p class="text-xs text-royal-100 leading-relaxed">
+            Disusun berdasarkan naskah resmi <em>Aurad Darul Hukumaini (أوراد الحكومين)</em> untuk memudahkan para santri, alumni, dan jamaah dalam mengamalkan wirid, doa, dan tawassul masyayikh.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FLOATING BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-lg mx-auto px-2 pb-2 pt-1 pointer-events-none">
+      <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg rounded-[26px] shadow-nav border border-slate-200/70 dark:border-slate-800 px-2 py-2 flex items-center justify-around pointer-events-auto relative">
+        
+        <!-- 1. Beranda -->
+        <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-item flex flex-col items-center justify-center w-16 py-1 text-royal-600 dark:text-royal-400 transition">
+          <i data-lucide="home" class="w-5 h-5 mb-1"></i>
+          <span class="text-[11px] font-bold">Beranda</span>
+        </button>
+
+        <!-- 2. Daftar Amalan -->
+        <button onclick="switchTab('katalog')" data-tab="katalog" class="nav-item flex flex-col items-center justify-center w-16 py-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 transition">
+          <i data-lucide="library" class="w-5 h-5 mb-1"></i>
+          <span class="text-[11px] font-semibold">Amalan</span>
+        </button>
+
+        <!-- 3. Center Elevated Button (Al-Qur'an Digital) -->
+        <div class="flex flex-col items-center -mt-7">
+          <button onclick="switchTab('quran')" data-tab="quran" class="w-14 h-14 rounded-2xl bg-gradient-to-b from-royal-500 to-royal-700 text-white shadow-lg shadow-royal-600/35 border-4 border-white dark:border-slate-900 flex items-center justify-center active:scale-95 transition">
+            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+          </button>
+          <span id="centerNavLabel" class="text-[11px] font-bold text-royal-600 dark:text-royal-400 mt-1">Al-Qur'an</span>
+        </div>
+
+        <!-- 4. Asmaul Husna -->
+        <button onclick="switchTab('asmaulhusna')" data-tab="asmaulhusna" class="nav-item flex flex-col items-center justify-center w-16 py-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 transition">
+          <i data-lucide="sparkles" class="w-5 h-5 mb-1"></i>
+          <span class="text-[11px] font-semibold">Asmaul</span>
+        </button>
+
+        <!-- 5. Pengaturan / Setelan -->
+        <button onclick="switchTab('pengaturan')" data-tab="pengaturan" class="nav-item flex flex-col items-center justify-center w-16 py-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 transition">
+          <i data-lucide="settings" class="w-5 h-5 mb-1"></i>
+          <span class="text-[11px] font-semibold">Setelan</span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- ASMAUL HUSNA DETAIL MODAL -->
+    <div id="asmaDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4">
+      <div id="asmaModalCard" class="w-full max-w-md rounded-[28px] p-6 shadow-2xl border-2 relative overflow-hidden transition-all">
+        <div class="asma-pattern absolute inset-0 opacity-10 pointer-events-none"></div>
+        
+        <div class="relative z-10 flex items-center justify-between">
+          <span id="asmaModalNumber" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/85 dark:bg-slate-900/75 shadow-sm">#1</span>
+          <button onclick="closeAsmaDetailModal()" class="w-9 h-9 rounded-full bg-white/85 dark:bg-slate-900/75 flex items-center justify-center shadow-sm active:scale-90 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="relative z-10 text-center py-4 space-y-2">
+          <p id="asmaModalArabic" class="asma-font-ruqaa text-6xl font-bold leading-relaxed drop-shadow-sm" dir="rtl">الرَّحْمٰنُ</p>
+          <h3 id="asmaModalLatin" class="text-2xl font-extrabold tracking-tight pt-1">Ar-Rahman</h3>
+          <p id="asmaModalMeaning" class="text-sm font-bold opacity-90">Yang Maha Pengasih</p>
+          <p id="asmaModalDesc" class="text-xs opacity-80 leading-relaxed pt-1">Makna mendalam Asmaul Husna.</p>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="openAsmaInFocusMode()" class="py-3 px-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+            <i data-lucide="fingerprint" class="w-4 h-4"></i>
+            <span>Dzikir Nama Ini</span>
+          </button>
+          <button onclick="copyModalAsma()" class="py-3 px-4 rounded-2xl bg-white/85 dark:bg-slate-900/80 font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Salin Lafaz</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH MODAL OVERLAY -->
+    <div id="searchModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-start justify-center p-4 pt-12">
+      <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-[24px] shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden">
+        <div class="p-3.5 border-b border-slate-100 dark:border-slate-700 flex items-center gap-2.5">
+          <i data-lucide="search" class="w-5 h-5 text-royal-600 shrink-0"></i>
+          <input id="searchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="Cari judul doa, wirid, atau kata Arab..." class="w-full bg-transparent text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none" />
+          <button onclick="closeSearchModal()" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="searchResultsList" class="max-h-80 overflow-y-auto p-3 space-y-2">
+          <p class="text-xs text-slate-400 text-center py-6">Ketik kata kunci seperti <em>Fatihah, Kahfi, Dhuha, Asyura, Safar, Mars</em>...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING WELCOME MODAL (AHLAN WA SAHLAN) -->
+    <div id="welcomeModal" onclick="handleWelcomeBackdropClick(event)" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4">
+      <div id="welcomeModalCard" class="relative w-full max-w-sm rounded-[30px] overflow-hidden shadow-2xl border border-gold-400/50 bg-gradient-to-b from-emerald-900 via-teal-950 to-slate-950 text-white p-6 text-center space-y-4">
+        
+        <!-- Subtle Islamic Geometric Pattern & Radial Glow -->
+        <div class="asma-pattern absolute inset-0 text-gold-400/10 pointer-events-none"></div>
+        <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-gold-500/20 blur-3xl pointer-events-none"></div>
+
+        <!-- Top Ornamental Pill -->
+        <div class="relative z-10 flex items-center justify-center pt-1">
+          <div class="welcome-float-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-gold-400/35 backdrop-blur-sm text-gold-400 text-[11px] font-bold tracking-wider uppercase shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Ma'had Darul Hukumaini</span>
+          </div>
+        </div>
+
+        <!-- Ornamental Mihrab Calligraphy Frame -->
+        <div class="relative z-10 my-1 py-5 px-4 rounded-t-[80px] rounded-b-[24px] bg-gradient-to-b from-white/10 to-white/[0.03] border border-gold-400/40 shadow-inner space-y-2">
+          <p class="text-[11px] text-emerald-200/80 tracking-[0.2em] font-semibold">﷽</p>
+          <h2 class="asma-font-ruqaa text-3xl sm:text-4xl text-gold-400 font-bold leading-relaxed drop-shadow-md py-1" dir="rtl">
+            أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكُمْ
+          </h2>
+          <div class="w-16 h-[1.5px] bg-gradient-to-r from-transparent via-gold-400/80 to-transparent mx-auto"></div>
+          <p class="font-amiri text-xl sm:text-2xl text-emerald-100 font-bold leading-snug pt-0.5" dir="rtl">
+            فِي تَطْبِيقِ أَوْرَادِ دَارِ الْحُكُوْمَيْنِ
+          </p>
+        </div>
+
+        <!-- Indonesian Warm Greeting -->
+        <div class="relative z-10 space-y-1.5 px-1">
+          <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight">Selamat Datang Santri & Jamaah</h3>
+          <p class="text-xs text-emerald-100/85 leading-relaxed">
+            Semoga setiap wirid, doa, tilawah Al-Qur'an, dan dzikir Asmaul Husna yang diamalkan membawa keberkahan ilmu serta ketenangan hati.
+          </p>
+        </div>
+
+        <!-- Primary Action Button with Shimmer -->
+        <div class="relative z-10 pt-1">
+          <button onclick="closeWelcomeModal()" class="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <span class="welcome-shimmer absolute inset-y-0 left-0 w-1/3 bg-white/35 pointer-events-none"></span>
+            <span class="font-amiri text-lg font-bold leading-none" dir="rtl">مَرْحَبًا</span>
+            <span>• Mulai Mengamalkan</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+      <div id="toastMessage" class="px-4 py-2 rounded-full bg-slate-900/90 dark:bg-royal-600 text-white text-xs font-semibold shadow-lg whitespace-nowrap">
+        Pesan
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA LENGKAP 21 BAB AURAD DARUL HUKUMAINI (100% AKURAT DARI DOKUMEN)
+    // =========================================================================
+    const AURAD_CHAPTERS = [
+      {
+        id: 1,
+        category: 'harian',
+        categoryName: 'Pembuka & Hadiah Fatihah',
+        title: "Qira'atul Fatihah (Hadiah Al-Fatihah)",
+        arabicTitle: "قِرَاءَةُ الْفَاتِحَةِ",
+        subtitle: "6 Poin Hadiah Al-Fatihah untuk Nabi, Masyayikh & Ma'had",
+        blocks: [
+          {
+            label: "1. Kepada Baginda Nabi Muhammad SAW & Para Nabi",
+            arabic: "لِسَيِّدِنَا مُحَمَّدٍ سَيِّدِ اْلأَنَامِ وَلِسَائِرِ إِخْوَانِهِ اْلأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وِعَلَى آلِهِمْ وَأَصْحَابِهِمُ الْكِرَامِ أَجْمَعِيْنَ. الفاتحة"
+          },
+          {
+            label: "2. Kepada Maulana Syaikh TGKH. Muhammad Zainuddin Abdul Madjid",
+            arabic: "لِصَاحِبِ الْحِزْبِ مَوْلَانَا أَبِي الْمَدَارِسِ وَ الْمَسَاجِدِ مُؤَسِّسُ نَهْضَةِ الْوَطَنِ اَلْمَغْفُوْرُلَهُ الشَّيْخُ مُحَمَّدُ زَيْنِ الدِّيْنِ ابْنِ عَبْدِ الْمَجِيْدِ اَلْمَشْهُوْرُ اَلْأَنْفَنَنَانِيِّ وَلِأُصُوْلِهِ وَفُرُوْعِهِ وَلِمُحِبِّيْهِ. الفاتحة"
+          },
+          {
+            label: "3. Kepada Ulama, Auliya, Orang Tua & Nahdhiyyin-Nahdhiyyat",
+            arabic: "لِجَمِيْعِ الْعُلَمَاءِ الْعَامِلِيْنَ وَاْلأَوْلِيَاءِ الْعَارِفِيْنَ وَلِوَالِدِيْنَا وَلِمَشَائِخِنَا وَلِلنَّهْضِيِّيْنَ وَالنَّهْضِيَّاتِ وَلِجَمِيْعِ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ الْأَحْيَاءِ مِنْهُمْ وَاْلأَمْوَاتِ. الفاتحة"
+          },
+          {
+            label: "4. Khusus kepada Syaikh Al-Hajj Lalu Muhammad Hukum Al-Junkati",
+            arabic: "وَخُصُوْصًا لِشَيْخِنَا الشَّيْخُ الْحَاجُّ لَالُوْ مُحَمَّد حُكُوْم اَلْجُوْنْكَاتِيُّ أَنَّ اللهَ يُعْلِيْ دَرَجَاتِهِ فِي الْجَنَّةِ وِيُعِيْدُ عَلَيْنَا مِنْ بَرَكَاتِهِ وَعُلُوْمِهِ وَأَسْرَارِهِ وَأَنْوَارِهِ وَنَفَحَاتِهِ وَكَرَمَاتِهِ فِي الدِّيْنِ وَالدُّنْيَا وَاْلآخِرَةِ. الفاتحة"
+          },
+          {
+            label: "5. Untuk Kejayaan & Keberkahan Ma'had Darul Hukumaini",
+            arabic: "نَسْأَلُ اللهَ تَعَالَى أَنْ يَجْعَلَ مَعْهَدَ دَارِ الْحُكُوْمَيْنِ مِنْ أَحْسَنِ الْمَعَاهِدِ وَأَقْدَامِهَا وَأَغْنَاهَا فِي الْعَالَمِيْنَ عَلَى أَيْسَرِ حَالٍ وَأَحْسَنِهَا فِي خَيْرِ وَلُطْفٍ وَعَافِيَةٍ دَائِمًاأَبَدًا. الفاتحة"
+          },
+          {
+            label: "6. Doa Istiqamah, Ikhlas, Husnul Khatimah & Ziarah Makkah-Madinah",
+            arabic: "ثُمَّ نَسْئَلُ اللهَ تَعَالَى اَلْإِسْتِقَامَةَ وَاْلإِخْلَاصَ وَحُسْنَ الْخَاتِمَةِ وَسَلَامَةَ الدَّارَيْنِ وَأَنْ يَحْفَظَنَا مِنْ آفَاتِ الدُّنْيَا وَالْآخِرَةِوَأَنْ يَجْعَلَنَا مِنَ النَّاجِحِيْنَ مِنِ امْتِحَانَاتٍ وَاخْتِبَارَاتٍ فِي جَمِيْعْ اْلأُمُوْرِ الدُّنْيَا وَاْلآخِرَةِ وَأَنْ يَجْمَعَ بَيْنَنَا وَبَيْنَ شَيْخِنَا الْمَشْهُوْرُ مِنَ الدُّنْيَا إِلَى اْلآخِرَةِ وَأَنْ يَجْمَعَ بَيْنَنَا وَبَيْنَ مَكَّةَ وَالْمَدِيْنَةِ سَرِيْعًا سَرِيْعًا سَرِيْعًا وَأَنْ يُدْخِلَنَا الْجَنَّةَ مَعَ اْلأَبْرَارِ بِغَيْرِ حِسَابٍ. الفاتحة"
+          }
+        ]
+      },
+      {
+        id: 2,
+        category: 'ilmu',
+        categoryName: 'Doa Surah Al-Qur\'an',
+        title: "Doa Setelah Membaca Surah Al-Kahfi",
+        arabicTitle: "دعاء ستله ممباجا سورة الكهف",
+        subtitle: "Dibaca setelah menyelesaikan bacaan Surah Al-Kahfi",
+        blocks: [
+          {
+            label: "Pembuka & Pujian",
+            arabic: "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ الَّلهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَاٰلِهِ وَصَحْبِهِ وَسَلَّمَ. الْلَّهُمَّ يَا ذَا الجَلَالِ وَالإِكْرَامِ، وَالمَوَاهِبِ العِظَامِ، وَخَالِقِ الحَلَالِ وَالحَرَامِ، وَالمُوَفِّقِ مَنْ يَشَاءُ مِنْ عِبَادِهِ إِلَىٰ أَسْبَابِ وَمُوجِبَاتِ الاِ لْتِزَامِ ؛ نَسْأَلُكَ الْلَّهُمَّ أَنْ تُحْيِيَنَا عَلَىٰ الإِسْلَامِ، وَتُمِيتَنَا عَلَىٰ الإِيمَانِ، وَتُرَقِّيَنَا بَيْنَهُمَا فِي مَرَاتِبِ الإِحْسَانِ وَالإِيقَانِ وَالعِرْفَانِ ، يَا كَرِيمُ يَا مَنَّانُ."
+          },
+          {
+            label: "Permohonan Perlindungan dari Fitnah",
+            arabic: "الْلَّهُمَّ ا حْفَظْنَا مِنْ كُلِّ فِتْنَةٍ مُضِلَّةٍ، وا شْفِنَا مِنْ كُلِّ سَقَمٍ وَعِلَّةٍ، وَا غْفِرْ لَنَا كُلَّ مَعْصِيَةٍ وَزَلَّةٍ، وَثَبِّتْنَا عَلَىٰ الحَقِّ وَالمِلَّةِ، وَا جْعَلْ لَنَا مُذَكِّراً وَمُعِينًا مِنْ عِبَادِكَ الأَدِلَّةِ. وَإِذَا أَرَدْتَ بِعِبَادِكَ فِتْنَةً فَا قْبِضْنَا إِلَيْكَ غَيْرَ مَفْتُونِينَ ، وَلا ضَالِّينَ ، وَلَا مُضِلِّينَ ، بِمَنِّكَ وَكَرَمِكَ يَا أَرْحَمَ الرَّاحِمِينَ"
+          },
+          {
+            label: "Perlindungan dari Fitnah Dajjal & Penutup",
+            arabic: "الْلَّهُمَّ ا عْصِمْنَا بِفَضْلِكَ مِنْ فِتْنَةِ المَسِيخِ الدَّجَّالِ، وَمنْ سُوءِ الأَعْمَالِ وَفَسَادِ الأَحْوَالِ، وَفُضُولِ الأَقْوَالِ، وَا هْدِنَا لِمَا يُرْضِيكَ عَنَّا في كُلِّ حَالٍ، وَاخْتِمْ أَعْمَارَنَا بِالحُسْنَىٰ فِي خَيْرٍ وَعَافِيَةٍ وَسَلَامَةٍ يَا ذَا الجَلَالِ وَصَلَّىٰ ا للّٰهُ عَلَىٰ سَيِّدِنَا وَنَبِيِّنَا مُحَمَّدٍ ، وَعَلَىٰ آلِهِ وَصَحْبِهِ وَسَلَّمَ ، وَالحَمْدُ لِلّٰهِ رَبِّ العَالَمِينَ."
+          }
+        ]
+      },
+      {
+        id: 3,
+        category: 'ilmu',
+        categoryName: 'Doa Surah Al-Qur\'an',
+        title: "Doa Setelah Membaca Surah Yasin",
+        arabicTitle: "دعاء ستله ممباجا سورة يس",
+        subtitle: "Tawassul dengan rahasia, cahaya, dan keberkahan Surah Yasin",
+        blocks: [
+          {
+            label: "Doa Surah Yasin",
+            arabic: "اللَّهُمَّ إنِّي أَسْأَلُكَ بِحَقّ سُورَةيس وَإِسْرَارِهَاواَنْوَارِهَاوَبَرَكَاتِهَا أَن تتقبل مِنِّي مَادَعَوْتُك بِهِ وَأَنْ تَقْضِيَ حَاجَتِي يَاأَرْحَمَ الرَّاحِمِينَ"
+          }
+        ]
+      },
+      {
+        id: 4,
+        category: 'ilmu',
+        categoryName: 'Doa Surah Al-Qur\'an',
+        title: "Doa Setelah Membaca Surah Al-Waqi'ah",
+        arabicTitle: "دعاء ستله ممباجا سورة الواقعة",
+        subtitle: "Permohonan rezeki halal yang thayyib serta ilmu yang bermanfaat",
+        blocks: [
+          {
+            label: "Doa Surah Al-Waqi'ah",
+            arabic: "الَّلهُمَّ يَسِّرْ لِيْ بِرِزْقٍ حَلَالٍ طَيِّبٍ وَارْزُقْنِيْ عِلْمًا نَافِعًا أَجِبْ دَعْوَتِيْ بِحَقِّ سُوْرَةِ الْوَاقِعَةِ وَبِحَقِّ الْإِسْمِ الْأَعْظَمِ وَبِحُرْمَةِ سَيِّدِنَا وَنَبِيِّنَا مُحَمّدٍ صلى الله عليه وسلم وَعَلَى آلِهِ وَأَصْحَابِهِ الطَّيِّبِيْنَ الطَّاهِرِيْنَ يَاأَرْحَمَ الرَّاحِمِيْنَ"
+          }
+        ]
+      },
+      {
+        id: 5,
+        category: 'ilmu',
+        categoryName: 'Al-Qur\'an & Tilawah',
+        title: "Bacaan Setelah Membaca Al-Qur'an",
+        arabicTitle: "بجائن ستله ممباجا القرأن الكريم",
+        subtitle: "Qasidah Kalamun Qadimun La Yumallu Sama'uhu (6 Bait)",
+        blocks: [
+          { label: "Bait 1", arabic: "كَلاَمٌ قَدِيْمٌ لاَيُمَـــلُّ سَمــَاعُــــــــــهُ          ۝      تَـنَــزَّهَ عَنْ قَــــوْلٍ وَّفِـــــــعْلٍ وَ نِـــيَّـــةٍ" },
+          { label: "Bait 2", arabic: "بِهِ أَشْـتَـفِيْ مِنْ كُـــلِّ دَاءٍ  وَّنُــوْرُهُ       ۝    دَلِـيْلٌ لِقَلْـبِيْ عِنْدَ جَهْلِيْ وَحَيْرَتِيْ" },
+          { label: "Bait 3", arabic: "فَـيَا رَبِّ مَـتِّعْــنِيْ بِسِــرِّ حُــــرُوْفِـــهِ        ۝    وَنَــوِّرْ بِهِ قَـلْبِيْ وَسَمْعِيْ وَمُقْلَتِيْ" },
+          { label: "Bait 4", arabic: "وَهَبْ لِي بِهِ فَتْحاً وَّعِلْماً وَّحِكْمَةً    ۝   وَآنِسْ بِهِ ياَ رَبِّ فيِ اْلقَبْرِ وَحْشَتِيْ" },
+          { label: "Bait 5", arabic: "وَصَــلِّ وَسَـــلِّمْ كُـلَّ يــــَـــوْمٍ وَلَـــيـْــلَـــةٍ       ۝   عَلَى مَنْ بِهِ الرَّحْمَـنُ يَقْبـَلُ دَعْوَتـِيْ" },
+          { label: "Bait 6", arabic: "وَآلٍ وَأَصْــحَــــابٍ كـِــرَامٍ أَئـِــمَّــــةٍ           ۝    بــِـهِمْ يــَغْــفِـرُ الْــغَــفَّـارُ ذَنـْـبـِيْ وَزِلَّـــتـِيْ" }
+        ]
+      },
+      {
+        id: 6,
+        category: 'ilmu',
+        categoryName: 'Mengaji & Belajar',
+        title: "Bacaan Sebelum Pengajian dan Belajar",
+        arabicTitle: "بجائن سبلوم فغاجيان دان بلاجر",
+        subtitle: "Shalatun Nahdhatain, Shalatul Hikmah & Shalatu Ishlahil Ummah",
+        blocks: [
+          {
+            label: "Shalatun Nahdhatain (صلاة النهضتين)",
+            arabic: "اَللَّهُمَّ إِنَّا نَسْأَلُكَ بِكَ أَنْ تُصَلِّيَ وَ تُسَلِّمَ عَلَى سَـيِّدِنَا مُحَمَّدٍ وَ عَلَى سَائِرِ الاَنْبِيَاءِ وَ الْمُرْسَلِيْنَ وَعَلَى اَلِهِمْ وَصَحْبِهِمْ أَجْمَعِيْنَ وَ أَنْ تُعَمِّرَ نَهْضَةَالْوَطَنِ وَنَهْضَةَالْبَنَاتِ بُفُرُوْعِهِمَا إِلَى يَوْمِ الدِّيْنِ وَأَنْ تَنْصُرَنَا وَ تَفْتَحَ عَلَيْنَا وَ تَرْزُقَنَا وَ تَحْفَظَنَا وَ تَغْفِرَ لَنَا وَ لِجَمِيْعِ الْمُسْلِمِيْنَ يَاالله يَاحَيُّ يَاقَيُّوْمُ لاَإِلَهَ إِلاَّ اَنْتَ"
+          },
+          {
+            label: "Shalatul Hikmah (صلاة الحكمة)",
+            arabic: "اَللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَ عَلَى آلِ سَيِّدِنَامُحَمَّدٍ وَ بَارِكْ وَسَلِّمْ وَعَلِّمْنِيْ وَ ذُرِّيَّتِيْ وَ أَصْحَابِيَ الْكِتَابَ وَالْحِكْمَةَ فِيْ خَيْرٍوَ لُطْفٍ وَعَافِيِةٍ"
+          },
+          {
+            label: "Doa Pembuka Futuhul 'Arifin (3x)",
+            arabic: "اَللَّهُمَّ افْتَحْ عَلَيْنَافُتُوْحَ الْعَارِفِيْنَ وَفَقِّهْنَا فِي الدِّيِنِ وَعَلِّمْنَاالتَّأْوِيْلَ وَاجْعَلْنَامِنْ عِبَادِكَ الصَّالِحِيْنَ ×٣",
+            repeat: 3,
+            repeatLabel: "Allahummaftah 'alaina futuhal 'arifin"
+          },
+          {
+            label: "Doa Tambahan Ilmu & Pemahaman (3x)",
+            arabic: "اَللَّهُمَّ عَلِّمْنَا مَاجَهِلْنَا وَذَكِّرْنَا مَانُسِّيْنَا وَفهِّمْنَا مَالَانَفْهَمْ وَزِدْنَا عِلْمًا وَاَلْحِقْنَا بِالصَّالِحِيْنَ ×٣",
+            repeat: 3,
+            repeatLabel: "Allahumma 'allimna ma jahilna"
+          },
+          {
+            label: "Doa Menjaga Keberkahan Ilmu Guru (3x)",
+            arabic: "اَللَّهُمَّ اسْتُرْ عَيْبَ شَيْخِيْ عَنِّي وَلَاتُذْهِبْ بَرَكَةَ عِلْمِهِ مِنِّيْ ×3",
+            repeat: 3,
+            repeatLabel: "Allahummastur 'aiba syaikhi"
+          },
+          {
+            label: "Shalatu Ishlahil Ummah (صَلَاةُ إِصْلاَحِ الأُمَّةِ)",
+            arabic: "اَللَّهُمَّ أَصْلِحْ أُمَّةَ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَفَرِّجْ عَنْ أُمَّةِ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَارْحَمْ أُمَّةَ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَانْشُرْ وَاحْفَظْ وَأَيِّدْ نَهْضَةَ الْوَطَنِ فِي الْعَالَمِيْنَ بِحَقِّ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ"
+          },
+          {
+            label: "Doa Perbaikan Keadaan & Ilmu Syari'at, Thariqat, Haqiqat",
+            arabic: "اللَّهُمَّ أَصْلِحْ أَحْوَالِيْ كُلَّهَا وَاغْفِرْ لِيْ ذُنُوْبِيْ كُلَّهَا يَا كَرِيْمُ رَبِّيْ زِدْنِيْ عِلْمًا وَوَسِّعْ فِيْ رِزْقِيْ وَبَارِكْ لِيْ فِيْمَا رَزَقْتَنِيْ وَاجْعَلْنِيْ مَحْبُوْبًا فِيْ قُلُوْبِ عِبَادِكَ وَ عَزِيْزًا فِيْ عُيُوْنِهِمْ وَاجْعَلْنِيْ وَجِيْهًا فِيْ الدُّنْيَا وَ الآخِرَةِ وَ مِنَ الْمُقَرَّبِيْنَ يَا كَثِيْرَ النَّوَالِ يَا حَسَنَ الْفِعَالِ يَا قَائِمًا بِلَازَوَالٍ يَا مُبْدِعًا بِلَا مِثَالٍ فَلَكَ الْحَمْدُ وَ الْمِنَّةُ وَ الشَّرَفُ عَلَى كُلِّ حَالٍ. الَّلهُمَّ يَامُحَوِّلَ الْأَحْوَالِ حَوِّلْ حَالَنَاإِلَى أَحْسَنِ الْأَحْوَالِ بِحِوْلِكَ وَقُوَّتِكَ وَقُدْرَتِكَ يَاعَزِيْزُ يَامُتَعَال الَّلهُمَّ فَهِّمْنِيْ عِلْمَ الشَّرِيْعَةِ وَالطَّرِيْقَةِ وَالْحَقِيْقَةِ وَاسْتَعْمِلْنِيْ بِهَا بِحَقِّ سَيِّدِنَا مُحَمِّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَآلِهِ وَصَحْبِهِ أَجْمَعِيْنَ."
+          },
+          {
+            label: "Doa Kefahaman Nabi Sulaiman & Nabi Dawud",
+            arabic: "فَفَهَّمْنَا هَا سُلَيْمَانَۚ وَكُلًّا آتَيْنَا حُكْمًا وَعِلْمًاۚ وَسَخَّرْنَا مَعَ دَاوُودَ الْجِبَالَ يُسَبِّحْنَ وَالطَّيْرَۚوَكُنَّافَاعِلِينَ. يَاحَيُّ يَاقَيُّوْمُ وَيَارَبِّ مُوْسَى وَهَارُوْنَ وَرَبِّ إِبْرَاهِيْمَ وَرَبِّ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ الَّلهُمَّ ارْزُقْنَا الْعِلْمَ وَالْفَهْمَ وَالْحِكْمَةَ وَالْعَقْلَ بِرَحْمَتِكَ يَاأَرْحَمَ الرَّاحِمِيْنَ"
+          }
+        ]
+      },
+      {
+        id: 7,
+        category: 'ilmu',
+        categoryName: 'Mengaji & Belajar',
+        title: "Doa Kafaratul Majelis",
+        arabicTitle: "دعاء كفارة المجلس",
+        subtitle: "Dibaca saat menutup majelis ilmu atau pertemuan",
+        blocks: [
+          {
+            label: "Doa Kafaratul Majelis",
+            arabic: "سُبْحانَكَ اللَّهُمَّ وبِحَمْدِكَ أشْهَدُ أنْ لا إِلهَ إِلاَّ أنْتَ أسْتَغْفِرُكَ وأتُوبُ إِلَيْكَ"
+          }
+        ]
+      },
+      {
+        id: 8,
+        category: 'ilmu',
+        categoryName: 'Mengaji & Belajar',
+        title: "Doa Setelah Belajar",
+        arabicTitle: "دعاء ستله بلاجر",
+        subtitle: "Menitipkan ilmu yang telah dipelajari kepada Allah SWT (Dibaca 3x)",
+        blocks: [
+          {
+            label: "Doa Setelah Belajar (3x)",
+            arabic: "الَّلهُمَّ إِنِّيْ أَسْتَوْدَعْتُكَ مَاقَرَأْتُهُ فَارْدُدْهُ إِلَيَّ عِنْدَ حَاجَتِيْ إِلَيْهِ ٣ x",
+            repeat: 3,
+            repeatLabel: "Allahumma inni astaudi'uka ma qara'tuhu"
+          }
+        ]
+      },
+      {
+        id: 9,
+        category: 'harian',
+        categoryName: 'Harian & Shalat',
+        title: "Bacaan Setelah Shalat (Wirid Ba'da Shalat)",
+        arabicTitle: "بجائن ستله صلاة",
+        subtitle: "Rangkaian dzikir lengkap setelah shalat fardhu",
+        blocks: [
+          {
+            label: "1. Istighfar (3x)",
+            arabic: "أَسْتَغْفِرُ اللهَ الْعَظِـيْمِ الَّذِيْ لَااِلَهَ اِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ ٣x",
+            repeat: 3,
+            repeatLabel: "Astaghfirullahal 'adzim"
+          },
+          {
+            label: "2. Kalimat Tauhid (3x)",
+            arabic: "لَاإِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْئٍ قَدِيْرٌ ٣x",
+            repeat: 3,
+            repeatLabel: "La ilaha illallah wahdahu la syarika lah"
+          },
+          {
+            label: "3. Perlindungan dari Api Neraka (7x)",
+            arabic: "اَللَّهُمَّ أَجِرْنِـى مِنَ النَّارِ ٧x",
+            repeat: 7,
+            repeatLabel: "Allahumma ajirni minannar"
+          },
+          {
+            label: "4. Pertolongan Berdzikir & Beribadah (3x)",
+            arabic: "اللَّهُمَّ أَعِنَّا عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ ٣x",
+            repeat: 3,
+            repeatLabel: "Allahumma a'inna 'ala dzikrika"
+          },
+          {
+            label: "5. Allahumma Antas Salam",
+            arabic: "للَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلَامُ، وَإِلَيْكَ يَعُوْدُ السَّلَامُ فَحَيِّنَارَبَّنَا بِالسَّلَامِ وَاَدْخِلْنَا الْـجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَاالْـجَلَالِ وَاْلإِكْرَام."
+          },
+          {
+            label: "6. Ta'awudz & Surah Al-Fatihah",
+            arabic: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيْمِ.بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ .اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ. الرَّحْمٰنِ الرَّحِيْمِۙ. مٰلِكِ يَوْمِ الدِّيْنِۗ. اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ. اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ .صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ."
+          },
+          {
+            label: "7. Ayat Kursi",
+            arabic: "اَللهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَّلَانَوْمٌ، لَهُ مَافِي السَّمَاوَاتِ وَمَافِي اْلأَرْضِ مَن ذَا الَّذِيْ يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَابَيْنَ أَيْدِيْهِمْ وَمَاخَلْفَهُمْ وَلَا يُحِيْطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَآءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَاْلأَرْضَ وَلَا يَـؤدُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيْمُ."
+          },
+          {
+            label: "8. Surah At-Taubah Ayat 128-129",
+            arabic: "لَقَدْ جَاءَكُمْ رَسُولٌ مِنْ أَنْفُسِكُمْ عَزِيزٌ عَلَيْهِ مَا عَنِتُّمْ حَرِيصٌ عَلَيْكُمْ بِالْمُؤْمِنِينَ رَءُوفٌ رَحِيمٌ. فَإِنْ تَوَلَّوْا فَقُلْ حَسْبِيَ اللَّهُ لَا إِلَهَ إِلا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ."
+          },
+          {
+            label: "9. Ayat Seribu Dinar (At-Talaq Ayat 2-3)",
+            arabic: "وَمَنْ يَّتَّقِ اللّٰهَ يَجْعَلْ لَّهٗ مَخْرَجًا. وَّيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُۗ وَمَنْ يَّتَوَكَّلْ عَلَى اللّٰهِ فَهُوَ حَسْبُهٗ.اِنَّ اللّٰهَ بَالِغُ اَمْرِهٖۗ قَدْ جَعَلَ اللّٰهُ لِكُلِّ شَيْءٍ قَدْرًا"
+          },
+          {
+            label: "10. Allahumma La Mani'a",
+            arabic: "اَللّٰـهُـمَّ لَا مَـانِـعَ لِـمَـاۤ أَعْـطَــيْتَ وَلَا مُـعْــطــِيَ لِـمَـا مَـنَعْـتَ وَلَا رَاۤدَّ لِـمَـا قَـضَــيْتَ وَلَا يَــنْفَـعُ ذَا الْجَــدِّ مِـنْـكَ الْجَـــدُّ"
+          },
+          {
+            label: "11. Tasbih — Subhanallah (33x)",
+            arabic: "إلٰهي يا ربي سُبْحَانَ اللهِ ٣٣x  وبحمده دائما قائما أبدا",
+            repeat: 33,
+            repeatLabel: "Subhanallah"
+          },
+          {
+            label: "12. Tahmid — Alhamdulillah (33x)",
+            arabic: "الْحَمْدُلِلهِ ٣٣x  على كل حال وفي كل حال ونعمة",
+            repeat: 33,
+            repeatLabel: "Alhamdulillah"
+          },
+          {
+            label: "13. Takbir — Allahu Akbar (33x) & Penutup",
+            arabic: "ولذكر اللهِ أَكْبَرُ ٣٣x  اللهُ أَكْبَر كَبِيرًا وَالْحَمْدُ للهِ كَثِيرًا وَسُبْحَانَ اللهُ بُكْرَةً وَأَصِيْلاً . لَاإِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْئٍ قَدِيْرٌ",
+            repeat: 33,
+            repeatLabel: "Allahu Akbar"
+          },
+          {
+            label: "14. Hasbunallah & Hauqalah",
+            arabic: "حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيرُ غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ ٱلْمَصِيرُ لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ"
+          },
+          {
+            label: "15. Istighfar (3x)",
+            arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ ٣x  الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ",
+            repeat: 3,
+            repeatLabel: "Astaghfirullahal 'adzim"
+          },
+          {
+            label: "16. Dzikir Tahlil — La Ilaha Illallah (33x) & Penutup Dzikir",
+            arabic: "أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ أفضل الذكر. لاإله إلا الله ٣٣x  كَلِمَةُ حَقٍّ عَلَيْهَا نَحْيَا وَعَلَيْهَا نَمُوْتُ وَبِهَا نُبْعَثُ إِنْ شَاءَ اللهُ بِرَحْمَةِ اللهِ وَكَرَامَتِهِ مِنَ الأَمِنِيْن، أمين. جَزَى اللهُ عَنَّا سَيِّدَنَا مُحَمَّدًاصلى الله عليه وسلم مَاهُوَ أَهْلُهُ. بِمَنِّهِ وَكَرَامِهَ تَعَالَى اِنَّ اللّٰهَ وَمَلٰۤىِٕكَتَهٗ يُصَلُّوْنَ عَلَى النَّبِيِّۗ يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْا صَلُّوْا عَلَيْهِ وَسَلِّمُوْا تَسْلِيْمًا",
+            repeat: 33,
+            repeatLabel: "La ilaha illallah"
+          }
+        ]
+      },
+      {
+        id: 10,
+        category: 'harian',
+        categoryName: 'Harian & Shalat',
+        title: "Doa Setelah Shalat (Ad-Du'a)",
+        arabicTitle: "الدُّعَاءُ",
+        subtitle: "Doa lengkap ba'da wirid shalat beserta doa untuk Ma'had Darul Hukumaini",
+        blocks: [
+          {
+            label: "Pembuka & Shalawat Munjiyat",
+            arabic: "اللَّهُمَّ صَلِّ عَلىَ سَيِّدِنَا وَحَبِيْيِنَا وَشَفِيْعِنَا وَمَوْلَانَا مُحَمَّدٍ وَسَلِّمْ رَضِيَ اللهُ تَعَالَى عَنْ كُلِّ صَحَابَةِ رَسُوْلِ اللهِ أَجْمَعِيْنَ. الحَمْدُ لِلَّهِ حَمْدًا يُوَافِي نِعَامَهُ وَيُكَافِئُ مَزِيْدَةً يَارَبَّنَا لَكَ الحَمْدُ كَمَا يَنْبَغِيْ لِجَلاَلِ وَجْهِكَ الكَرِيْمِ وَعَظِيْمِ سُلْطَانِكَ، اللَّهُمَّ صَلِّ صَلاَةَ تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الأَحْوَالِ وَالأَفَاتِ وَتَقْضِيْ لَنَا بِهَا جَمِيْعَ الحَاجَاتِ وَتُطَهِّرُنَا بِهَا مِنْ جَمِيْعِ السَّيِّئَاتِ وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلىَ الدَّرَجَاتِ وَتُبَلِّغُنَا بِهَا أَقْصَى الغَايَاتِ مِنْ جَمِيْعِ الخَيْرَاتِ فِي الحَيَاةِ وَبَعْدَ المَمَاتِ،"
+          },
+          {
+            label: "Doa Keselamatan Agama, Ilmu, Rezeki & Husnul Khatimah",
+            arabic: "اللهم إِنَّانَسْأَلُكَ سَلاَمَةً فِي الدِّيْنِ وَعَافِيَةً فِي الجَسَدِ وَزِيَادَةً فِي العِلْمِ وَبَركَةً فِي الرِّزْقِ وَتَوْبَةً قَبْلَ المَوْتِ وَرَحْمَةً عِنْدَ المَوْتِ وَمَغْفِرَةً بَعْدَ المَوْتِ، اللَّهُمَّ هَوِّنْ عَلَيْنَا فِي شَكَرَاتِ المّوْتِ وَالنَّجَاةَ مِنَ النَّارِ وَالعَفْوَ عِنْدَ الحِسَابِ،"
+          },
+          {
+            label: "Doa Untuk Orang Tua, Santri & Ma'had Darul Hukumaini",
+            arabic: "اللَّهُمَّ سَهِّلْ أُمُوْرَنَا وَأُمُوْرَ وَالِدَتِنَا وَأُمُوْرَ مَعْهَدِنَا هَذَا دار الحكومين مَادَامَتِ السَّمَوَاتُ وَالأَرْضُ اللَّهُمَّ اجْعَلْ أَوْلَادَنَا وَطُلَّابَنَا وَطَالِبَاتِنَا مِنْ أَهْلِ العِلْمِ وَأَهْلِ الخَيْرِ وَلاَ تَجْعَلْنَا وَإِيَّاهُمْ مِنْ أَهْلِ الشَّرِّ وَالنِّفَاقِ،"
+          },
+          {
+            label: "Doa Kefahaman, Sapu Jagat & Penutup",
+            arabic: "فَفَهَّمْنَاهَا سُلَيْمَانَ وَكُلًّا أَتَيْنَاهُ حُكْمًا وَعِلْمًا وَسَخَّرْنَا مَعَ دَاوُدَ الجِبَال يُسَبِّحْنَا بِالطّيْرِ وَكُنَّا فَاعِلِيْن، يَاحَيُّ يَا قَيُّوْم يَارَبَّ مُوْسَى وَهَارُوْن وَرَبَّ إِبْرَاهِيْمَ وَرَبَّ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، أُرْزُقْنَا الفَهْمَ وَالعِلْمَ وَالحِكْمَةَ وَالعَقْلَ يَارَبَّ العَالَمِيْنَ رَبَّنَا أَتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الأَخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ وصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى أَلِهِ وَصَحْبِهِ وَسَلَّمَ سُبْحَانَكَ رَبِّكَ رَبِّ العِزَّةِ عَمَّا يَصِفُوْنَ وَسَلاَمٌ عَلَى المُرْسَلِيْنَ وَالحَمْدُ لِلَّهِ رَبِّ العَالَمِيْنَ."
+          }
+        ]
+      },
+      {
+        id: 11,
+        category: 'harian',
+        categoryName: 'Shalat Sunnah',
+        title: "Doa Setelah Shalat Dhuha",
+        arabicTitle: "دعاء ستله صلاة ضحى",
+        subtitle: "Doa Dhuha lengkap dengan permohonan pembuka pintu rezeki dan hikmah",
+        blocks: [
+          {
+            label: "Doa Shalat Dhuha",
+            arabic: "اَللّٰهُمَّ اِنَّ الضُّحَآءَ ضُحَاءُكَ وَالْبَهَاءَ بَهَاءُكَ وَالْجَمَالَ جَمَالُكَ وَالْقُوَّةَ قُوَّتُكَ وَالْقُدْرَةَ قُدْرَتُكَ وَالْعِصْمَةَ عِصْمَتُكَ اَللّٰهُمَّ اِنْ كَانَ رِزْقِى فِى السَّمَآءِ فَأَنْزِلْهُ وَاِنْ كَانَ فِى اْلاَرْضِ فَأَخْرِجْهُ وَاِنْ كَانَ مُعَسَّرًا فَيَسِّرْهُ وَاِنْ كَانَ حَرَامًا فَطَهِّرْهُ وَاِنْ كَانَ بَعِيْدًا فَقَرِّبْهُ بِحَقِّ ضُحَاءِكَ وَبَهَاءِكَ وَجَمَالِكَ وَقُوَّتِكَ وَقُدْرَتِكَ آتِنِىْ مَآاَتَيْتَ عِبَادَكَ الصَّالِحِيْنَ."
+          },
+          {
+            label: "Tambahan Doa Ya Fattahu Ya 'Alimu Ya Razzaq",
+            arabic: "يَا فَتَّاحُ يَا عَلِيْمُ يَا رَزَّاقُ يَا كَرِيْمُ يَا قَوِيُّ يَا مَتِيْنُإِفْتَحْ عَلَيْنَا فَتْحًا قَرِيْبًا وَارْزُقْنَا رِزْقًا حَلَالًا مُبَارَكًا بِغَيْرِ حِسَابٍ وَاكْفِنَا شَرَّ الْخَلْقِ وَالْحُسَّادِأَجْمَعِيْنَيَا وَهَّابُ يَا رَزَّاقُ يَا فَتَّاحُ يَا عَلِيْمُ. وَهَبْ لِيْ يَا وَهَّابُ عِلْماً وَحِكْمَةًوَلِلرِّزْقِ يا رَزّاقُ كُنْ لِيْ مُسَهِّلاوَبِالْخَيْرِ يافَتَّاحُ فَافْتَحْ وَبِالْهُدىوَبِالْعِلْمِ يَا عَلِيْمُ كُنْ لي مُفَضِّلًا"
+          }
+        ]
+      },
+      {
+        id: 12,
+        category: 'harian',
+        categoryName: 'Shalat Sunnah',
+        title: "Doa Setelah Shalat Tahajjud",
+        arabicTitle: "دعاء بعد صلاة التهجد",
+        subtitle: "Doa ma'tsur Rasulullah SAW saat bangun shalat malam (Tahajjud)",
+        blocks: [
+          {
+            label: "Doa Shalat Tahajjud",
+            arabic: "الَّلهُمَّ رَبَّنَا لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَاْلأَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ أَنْتَ مَلِكُ السَّمَوَاتِ واْلأَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ أَنْتَ نُوْرُ السَّمَوَاتِ وَاْلأَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاءُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّوْنَ حَقٌّ، وَمُحَمَّدٌ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ حَقٌّ، وَالسَّاعَةُ حَقٌّ. اَللهم لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِيْ مَا قَدَّمْتُ وَمَا أَخَّرْتُ وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي. أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ لآ اِلَهَ إِلَّا أَنْتَ. وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ"
+          }
+        ]
+      },
+      {
+        id: 13,
+        category: 'ilmu',
+        categoryName: 'Mengaji & Belajar',
+        title: "Doa Penuntut Ilmu",
+        arabicTitle: "دعاء فننتوت علم",
+        subtitle: "Rangkaian doa memohon ilmu bermanfaat, cahaya hidayah & kemudahan",
+        blocks: [
+          {
+            label: "1. Permohonan Ilmu Bermanfaat, Keyakinan & Hati Khusyuk",
+            arabic: "الَّلهُمَّ إِنَّا نَسْأَلُكَ عِلْمًانَافِعًا ،وَنَسْأَلُكَ يَقِيْنًا صَادِقًا ،وَنَسْأَلُكَ عَمَلاًصَالِحًا،وَنَسْأَلُكَ دِيْنًا قَيِّمًا ، وَنَسْأَلُكَ خَيْرًا كَثِيْرًا ، وَنَسْأَلُكَ   الْعَفْوَ وَالْعَافِيَةَ، وَنَسْأَلُكَ تَمَامَ الْعَافِيَةِ، وَنَسْأَلُكَ الشُّكْرَ عَلَى الْعَافِيَةِ،وَنَسْأَلُكَ الْغِنَاءَ عَنِ النَّاسِ وَنَسْئَلُكَ قَلْبًا خَاشِعًا."
+          },
+          {
+            label: "2. Doa Diterimanya Amal Ibadah",
+            arabic: "اَللّٰهُمَّ رَبَّنَا تَقَبَّلْ مِنَّا صَلاَتَنَا وَصِيَامَنَا وَقِيَامَنَا وَتَخُشُّعَنَا وَتَضَرُّعَنَا وَتَعَبُّدَنَا وَتَمِّمْ تَقْصِيْرَنَا يَا اَللهُ يَااَللهُ يَااَللهُ يَااَرْحَمَ الرَّحِمِيْنَ. وَصَلَّى اللهُ عَلَى خَيْرِ خَلْقِهِ مُحَمَّدٍ وَعَلٰى اٰلِهِ وَصَحْبِهِ اَجْمَعِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ"
+          },
+          {
+            label: "3. Doa Cahaya Hidayah",
+            arabic: "اللّٰهُمَّ نَوِّرْ قَلْبِيْ بِنُورِ هِدَايَتِكَ كَمَا نُورَتَ الْأَرْضَ بِنُورِ شَمْسِكَ أَبَدًا أَبَدًا أَبَدًا بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ"
+          },
+          {
+            label: "4. Doa Dikeluarkan dari Kegelapan Keraguan & Kemudahan",
+            arabic: "اللَّهُمَّ أَخْرِجْنَا مِنْ ظُلُمَاتِ الْوَهْمِ، وَأَكْرِمْنَا بِنُورِ الْفَهْمِ، وَافْتَحْ عَلَيْنَا بمَعْرِفَةِ الْعِلْمِ، وَحَسَّن أَخْلَاقَنَا بِالحِلْمِ، وَسَهِّلْ لَنَا أَبْوَابَ فَضْلِكَ، وَانْشُرْ عَلَيْنَا مِنْ خَزَائِن رَحْمَتِكَ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ. رَبِّ زِدْنِي عِلْمًا، وَارْزُقْنِيْ فَهْمًا. الَّلهُمَّ لَاسَهْلَا إِلَّا مَاجَعَلْتَهُ سَهْلَا وَأَنْتَ تَجْعَلُ الْحُزْنَ إِذَا شِئْتَ سَهْلَا"
+          }
+        ]
+      },
+      {
+        id: 14,
+        category: 'tawassul',
+        categoryName: 'Doa & Qasidah',
+        title: "Doa Pusaka",
+        arabicTitle: "دعاء فوسك",
+        subtitle: "Qasidah Rabbana Infa'na Bima 'Allamtana & Amrartu Kaffan (3x)",
+        blocks: [
+          {
+            label: "Qasidah Doa Pusaka",
+            arabic: "رَ بَّنَا ا نْفَعْنَا ِبمَا عَلَّمْتَنَا. رَبِّ عَلِّمْنَا الَّذِي يَنْفَعُنَا. رَبِّ فَقِّهْنَا وَفَقِّهْ اَهْلَنَا وَقَرَابَاتٍ لِّنَا فِى دِيْنِنَا مَعَ اَهْلِ الْقَطْرِ ُانْثَى وَذَكَرْ .رَبِّ وَفِّقْنَا وَوَفِّقْهُمْ لِمَا تَرْتَضِى قَوْ لاً وَفِعْلاً كَرَمَا وَارْزُقِ الْكُلَّ حَلاَلاً دَاءِمًا وَاَخِلاَّ اَتْقِيَاءَ عُلَمَا نَحْظَ بِاا ْلخَيْرِ وَنُكْفَ كُلَّ شَرْ. رَبَّنَا اَصْلِحْ لَناَ كُلَّ الشُّؤُنْ وَاَقِرَّ باِا لرِّضَا مِنْكَ الْعُيُوْنَ وَاقْضِ عَنَّا رَبنَّاَ كُلَّ الدُّيُوْنَ قَبْلَ اَنْ تَأْتِيَنَا رُسْلُ المْنَوْنَ وَاغْفِرِ اسْتُرْ اَنْتَ اَكْرَمْ مَنْ سَتَرْ.رَبَنَا يَاذَالْجَلاَل وَالْمِنَنِ اُنْشُرَنْ لِوَاءَ نهَضَةِ الْوَطَن وَاحْفَظَنْهَا دَاءِماً مِنَ الْفِتَنْ وَاهْدِيَنْ رِجَالَهَا عَلَىَ السُّنَنْ وَانْصُرَنْهُمْ فِي الْعَشَايَا وَالْبُكَرْ. وَصَلا ةُ اللهِ تَغْشَي الْمُصْطَفَى مَنْ اِلَى الْحَقٍّ دَعانَا وَالْوَفَا بِكِتَابٍ فِيْهِ لِلنَّاسِ شِفَا وَعَلَى الآلِ الْكِرَامِ الشَّرَفَا وَعَلَى الصَّحْبِ الْمَصَا بِيْحِ الْغُرَرْ."
+          },
+          {
+            label: "Amrartu Kaffan (Dibaca 3x)",
+            arabic: "اَمْرَرْتُ كَفًّا سَبَّحَتْ فِيْهَاالْحَصَى وَاَرْوَتِ الْجَيْشَ بِمَاءٍ هَا مِرِ,عَلَى مَعَاشِيْ  وَمَعَا دِيْ وَعَلَى ذُرِّيَّتِيْ وَبَاطِنِيْ وَظَاهِرِيْ( ثلا ث مرا ت)",
+            repeat: 3,
+            repeatLabel: "Amrartu kaffan sabbahat fihal hasha"
+          }
+        ]
+      },
+      {
+        id: 15,
+        category: 'ilmu',
+        categoryName: 'Syair & Adab',
+        title: "Khashaish Rasulullah SAW & Adab Ilmu",
+        arabicTitle: "خصائص رسول الله صلى الله عليه وسلم",
+        subtitle: "Keistimewaan khusus Nabi Muhammad SAW serta syair adab berterima kasih atas ilmu",
+        blocks: [
+          {
+            label: "Bait 1 - 3: Keistimewaan Fisik & Kesucian Rasulullah SAW",
+            arabic: "لَمْ يَحْتَلِمْ قَطُّ طٰهُ مُطْلَقًا اَبَدًا 	*      وَمَا تَثَا ئَبَ أَصْلًا فِى مَدَى الزَّمَنِ\nمِنْهُ الدَّوَابُّ فَلَمْ تَهْرَبْ وَمَا وَقَعَتْ      *      ذُبَابَةٌ أَبَدًا فِى جِسْمِهِ الْحَسَنِ\nبِخَلْفِهِ كَأَ مَامٍ رُؤْيَةٌ ثَبَتَتْ	           *     وَلَايُرٰى أَثْرُ بَوْلٍ مِنْهُ فِى عَلَنِ"
+          },
+          {
+            label: "Bait 4 - 6: Hati yang Terjaga, Tanpa Bayangan & Keberkahan Menghafalnya",
+            arabic: "وَقَلْبُهُ لَمْ يَنَمْ وَالعَيْنُ قَدْ نَعَسَتْ 	*     ولَايُرٰى ظِلُّهُ فِي الشَّمْسِ ذُوْ فَطَنِ\nكِتْفَاهُ قَدْ عَلَتَا قَوْ مًا اِذَا جَلَسُوْا       *      عِنْدَ الْوِ لَادَةِ صِفْ يَا ذَا بِمُخْتَتَنِ\nهَذِي الْخَصَا ئِصَ فَاحْفَظْهَ تَكُنْ أۤمِنًا  *  مِنْ شَرِّ نَارٍ وَسُرَّاقٍ وَمِنْ مِّحَنِ"
+          },
+          {
+            label: "2 Bait Adab Berterima Kasih Atas Faidah Ilmu",
+            arabic: "إذا أفادك إنسانٌ بفائدةٍ                    *     مِن العلوم فلازم شُكرَه أبدَا\nوقل فلانٌ جزاه اللهُ صالحةً               *    أفادَنِيهَا وأَلْقِ الكِبْرَ والحسدَا"
+          }
+        ]
+      },
+      {
+        id: 16,
+        category: 'tawassul',
+        categoryName: 'Tawassul & Masyayikh',
+        title: "Tawassul Masyayikh Darul Hukumaini",
+        arabicTitle: "توسّل مشايخ دار الحكومين",
+        subtitle: "Untaian tawassul kepada para guru besar dan pendiri Darul Hukumaini",
+        blocks: [
+          {
+            label: "Pembuka Tahlil",
+            arabic: "لَا إِلهَ إلاَّ اللهُ لَا إِلهَ إلاَّ اللهُ\nلَا إِلهَ إلاَّ اللهُ مُحَمَّدٌ رَسُوْلُ اللهُ"
+          },
+          {
+            label: "Tawassul Bi Raden Nune Ulam & Raden Nune Omas",
+            arabic: "يَااللهُ يَاحَلِيْمُ جُدْ لَنَا بِالْحِلْمِ\nتَوَسَّلْنَا بِالْهُمَامِ بِرَاضٍ نُوْنَى أُوْلَامْ\nيَا اللهُ يَارَبَّ النَّاسِ نَعُوْذُ مِنْ خَنَّاسِ\nتَوَسَّلْنَا بِمُحْيِ الْأَنْفَاسِ بِرَاضٍ نُوْنَى أُوْمَسْ"
+          },
+          {
+            label: "Tawassul Bi Raden Nune Hukum & Tuan Guru Hukum",
+            arabic: "يَا اللهُ يَاعَلِيْمُ نَفِّعْنَا بِالْعُلُوْمِ\nتَوَسَّلْنَا بِالْمُعَلِّمِ بِرَاضٍ نُوْنَى حُكُوْم\nيَا اللهُ يَاعَظِيْمُ بَاعِدْنَا مِنْ مَغْمُوْمِ\nتَوَسَّلْنَا بِالْمَرْحُوْمِ بِتُوَانْ غُوْرُوْ حُكُوْم"
+          },
+          {
+            label: "Tawassul Bi Al-Hukumain & Riyadhatil Junkat",
+            arabic: "يَا اللهُ يَامَنَّانُ بَارِكْنَا فِي الطَّلْبَانِ\nتَوَسَّلْنَا بِالْإِنْسَانِ وَهُمَا الْحُكُوْمَيْنِ\nيَا اللهُ يَاأَحَدُ خَلِّصْنَا فِي الْخِدْمَاتِ\nبِرِيَاضَاتِ الْجُونْكَاتْ حَتَّى نَدْخُلَ الْجنَّاتِ"
+          }
+        ]
+      },
+      {
+        id: 17,
+        category: 'bulanan',
+        categoryName: 'Bulanan & Tahunan',
+        title: "Doa Akhir Tahun & Doa Awal Tahun",
+        arabicTitle: "دعاء أخر تاهون & دعاء أول تاهون",
+        subtitle: "Dibaca menjelang Maghrib akhir Dzulhijjah dan setelah Maghrib 1 Muharram",
+        blocks: [
+          {
+            label: "Doa Akhir Tahun (دعاء أخر تاهون)",
+            arabic: "اَللّٰهُمَّ مَا عَمِلْتُ مِنْ عَمَلٍ فِي هٰذِهِ السَّنَةِ مَا نَهَيْتَنِي عَنْهُ وَلَمْ أَتُبْ مِنْهُ وَحَلُمْتَ فِيْها عَلَيَّ بِفَضْلِكَ بَعْدَ قُدْرَتِكَ عَلَى عُقُوْبَتِيْ وَدَعَوْتَنِيْ إِلَى التَّوْبَةِ مِنْ بَعْدِ جَرَاءَتِيْ عَلَى مَعْصِيَتِكَ فَإِنِّي اسْتَغْفَرْتُكَ فَاغْفِرْلِيْ وَمَا عَمِلْتُ فِيْهَا مِمَّا تَرْضَى وَوَعَدْتَّنِي عَلَيْهِ الثَّوَابَ فَأَسْئَلُكَ أَنْ تَتَقَبَّلَ مِنِّيْ وَلَا تَقْطَعْ رَجَائِيْ مِنْكَ يَا كَرِيْمُ"
+          },
+          {
+            label: "Doa Awal Tahun (دعاء أول تاهون)",
+            arabic: "اَللّٰهُمَّ أَنْتَ الأَبَدِيُّ القَدِيمُ الأَوَّلُ وَعَلَى فَضْلِكَ العَظِيْمِ وَكَرِيْمِ جُوْدِكَ المُعَوَّلُ، وَهٰذَا عَامٌ جَدِيْدٌ قَدْ أَقْبَلَ، أَسْأَلُكَ العِصْمَةَ فِيْهِ مِنَ الشَّيْطَانِ وَأَوْلِيَائِهِ، وَالعَوْنَ عَلَى هٰذِهِ النَّفْسِ الأَمَّارَةِ بِالسُّوْءِ، وَالاِشْتِغَالَ بِمَا يُقَرِّبُنِيْ إِلَيْكَ زُلْفَى يَا ذَا الجَلَالِ وَالإِكْرَامِ"
+          }
+        ]
+      },
+      {
+        id: 18,
+        category: 'bulanan',
+        categoryName: 'Bulanan & Tahunan',
+        title: "Amalan & Dzikir Hari 'Asyura (10 Muharram)",
+        arabicTitle: "في يوم عاشوراء & الذكر عند عاشوراء",
+        subtitle: "Nazham 12 amalan sunnah hari 'Asyura serta 7 rangkaian dzikir 'Asyura",
+        blocks: [
+          {
+            label: "Nazham Amalan Hari 'Asyura (في يوم عاشوراء)",
+            arabic: "فِى يوْمِ عَاشُوْرَاءَ عَشْرٌ تَتَّصِلْ              *    بِهَا اثْنَتَانِ وَلهَاَ فَضْلٌ نُقِلْ\nصُمْ صَلِّ صَلْ زُرْ عَالمِاً عُدْ وَاكْتَحِلْ   *   رَأْسُ الْيَتِيْمِ امْسَحْ تَصَدَّقْ وَاغْتَسِلْ\nوَسِّعْ عَلَى اْلعِيَالِ قَلِّمْ ظُفْرَا                 *     وَسُوْرَةَ الْاِخْلاَصِ قُلْ اَلْفَ تَصِلْ",
+            translation: "\"Ada sepuluh amalan di dalam bulan ‘asyura, yang ditambah lagi dua amalan lebih sempurna. Puasalah, shalat lah, sambung silaturrahim, ziarah orang alim, menjenguk orang sakit dan celak mata. Usaplah kepala anak yatim, bersedekah, dan mandi, menambah nafkah keluarga, memotong kuku, membaca surat al-Ikhlas 1000 kali\"."
+          },
+          {
+            label: "Dzikir 'Asyura 1 — Tahlil (100x)",
+            arabic: "لَا إِلَهَ إِلَّا اللهُ ١٠٠",
+            repeat: 100,
+            repeatLabel: "La ilaha illallah ('Asyura)"
+          },
+          {
+            label: "Dzikir 'Asyura 2 — Shalawat Nabi (100x)",
+            arabic: "اللّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلِّمْ  ١٠٠",
+            repeat: 100,
+            repeatLabel: "Shalawat Nabi ('Asyura)"
+          },
+          {
+            label: "Dzikir 'Asyura 3 — Istighfar (100x)",
+            arabic: "أَسْتَغْفِرُ اللهَ الْعَظِيْمَ  ١٠٠",
+            repeat: 100,
+            repeatLabel: "Astaghfirullahal 'adzim ('Asyura)"
+          },
+          {
+            label: "Dzikir 'Asyura 4 — Doa Nabi Adam AS (100x)",
+            arabic: "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا لَنَكُوْنَنَّ مِنَ الْخَاسِرِيْنَ  ١٠٠",
+            repeat: 100,
+            repeatLabel: "Rabbana dzalamna anfusana"
+          },
+          {
+            label: "Dzikir 'Asyura 5 — Hasbunallah wa Ni'mal Wakil (450x)",
+            arabic: "حَسْبُنَا اللهُ وَنِعْمَ الوَكِيْلِ  ٤٥٠",
+            repeat: 450,
+            repeatLabel: "Hasbunallah wa ni'mal wakil"
+          },
+          {
+            label: "Dzikir 'Asyura 6 — Hasbunallah Ni'mal Maula wa Ni'man Nashir (70x)",
+            arabic: "حَسْبُنَا اللهُ وَنِعْمَ الوَكِيْلِ نِعْمَ المَوْلَى وَنِعْمَ النَّصِيْرُ  ٧٠",
+            repeat: 70,
+            repeatLabel: "Hasbunallah ni'mal maula wa ni'man nashir"
+          },
+          {
+            label: "Dzikir 'Asyura 7 — Rabbighfirli Warhamni wa Tub 'Alayya (1000x)",
+            arabic: "رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَتُبْ عَلَيَّ  ١٠٠٠",
+            repeat: 1000,
+            repeatLabel: "Rabbighfirli warhamni wa tub 'alayya"
+          }
+        ]
+      },
+      {
+        id: 19,
+        category: 'bulanan',
+        categoryName: 'Bulanan & Tahunan',
+        title: "Doa Awal Safar & Amalan Rabu Terakhir Bulan Safar",
+        arabicTitle: "دعاء أول صفر & أملان رابو تراخير بولن صفر",
+        subtitle: "Doa memohon perlindungan di bulan Safar serta tata cara shalat & doa Rebo Wekasan",
+        blocks: [
+          {
+            label: "Doa Awal Bulan Safar (دعاء أول صفر)",
+            arabic: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيْمِ، وَصَلَّى اللهُ تَعَالَى عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ أَجْمَعِيْنَ، أَعُوْذُ بِاللهِ مِنْ شَرِّ هٰذَا الزَّمَانِ وَأَهْلِهِ،  وَأَسْأَلُكَ بِجَلَالِكَ وَجَلَالِ وَجْهِكَ وَكَمَالِ جَلَالِ قُدْسِكَ أَنْ تُجِيْرَنِيْ وَوَالِدَيَّ وَأَوْلَادِيْ وَأَهْلِيْ وَأَحْبَابِيْ وَمَا تُحِيْطُهُ شَفَقَةُ قَلْبِيْ مِنْ شَرِّ هٰذِهِ السَّنَةِ، وَقِنِيْ شَرَّ مَا قَضَيْتَ فِيْهَا، وَاصْرِفْ عَنِّيْ شَرَّ شَهْرِ صَفَرَ، يَا كَرِيْمَ النَّظَرِ، وَاخْتِمْ لِيْ فِيْ هٰذَا الشَّهْرِ وَالدَّهْرِ بِالسَّلَامَةِ وَالْعَافِيَةِ لِي وَلِوَالِدَيَّ وَأَوْلَادِيْ وَلِأَهْلِيْ وَمَا تَحُوْطُهُ شَفَقَةُ قَلْبِيْ وَجَمِيْعِ الْمُسْلِمِيْنَ. وَصَلَّى اللهُ تَعَالَى عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلَّمَ اَللّٰهُمَّ إِنَّا نَعُوْذُ بِكَ مِنْ شَرِّ هٰذَا الشَّهْرِ، وَمِنْ كُلِّ شِدَّةٍ وَبَلَاءٍ وبَلِيَّةٍ قَدَّرْتَهَا فِيْهِ يَا دَهْرَ، يَا مَالِكَ الدُّنْيَا وَالْاٰخِرَةِ، يَا عَالِمًا بِمَا كَانَ وَمَا يَكُوْنُ، وَمَنْ إِذَا أَرَادَ شَيْئًا قَالَ لَهُ: (كُنْ فَيَكُوْنُ) يَا أَزَلِيُّ يَا أَبَدِيُّ يَا مُبْدِئُ يَا مُعِيْدُ يَاذَا الْجَلَالِ وَالْإِكْرَامِ، يَاذَا الْعَرْشِ الْمَجِيْدِ أَنْتَ تَفْعَلُ مَا تُرِيْدُ اَللّٰهُمَّ احْرِسْ بِعَيْنِكَ أَنْفُسَنَا وَأَهْلَنَا وَأَمْوَالَنَا وَوَالِدِيْنَا وَدِيْنَنَا وَدُنْيَانَا الَّتِيْ ابْتَلَيْتَنَا بِصُحْبَتِهَا، بِبَرَكَةِ الْأَبْرَارِ وَالْأخْيَارِ، وَبِرَحْمَتِكَ يَاعَزِيْزُ يَاغَفَّارُ، يَاكَرِيْمُ يَاسَتَّارُ يَاأَرْحَمَ الرَّاحِمِيْنَ اَللّٰهُمَّ يَا شَدِيْدَ الْقُوَى، وَيَا شَدِيْدَ الْمِحَنِ، يَا عَزِيْزُ ذَلَّتْ لِعِزَّتِكَ جَمِيْعُ خَلْقِكَ، اِكْفِنِيْ مِنْ جَمِيْعِ خَلْقِكَ، يَا مُحْسِنُ يَا مُجْمِلُ يَا مُتَفَضِّلُ يَا مُنْعِمُ يَا مُتَكَرِّمُ، يَا مَنْ لَا إِلٰهَ إِلَّا أَنْتَ اِرْحَمْنَا اللّٰهُمَّ بِرَحْمَتِكَ يَاأَرْحَمَ الرَّاحِمِيْنَ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلَّمَ أَجْمَعِيْن"
+          },
+          {
+            label: "Amalan Rabu Terakhir Safar — 1. Shalat Sunnah Lidaf'il Bala (2 Rakaat)",
+            arabic: "1. صلاة السنة دفع البلاء\nاُصَلِّي سُنَّةً لِدَفْعِ الْبَلاَءِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى\nبعد الفاتحة قراءة سورة الكوثر 17مرات و سورة الإخلاص 5 مرات وسورة الفلق و الناس ١مرة في كل ركعة"
+          },
+          {
+            label: "2. Istighfar Taubat",
+            arabic: "2. اَسْتَغْفِرُاللهَ الْعَظِيْمَ ﺍلَّذِﻱ ﻟَﺎﺇِﻟَﻪَ ﺇﻻَّ ﻫُﻮَﺍﻟْﺤَﻰُّ ﺍﻟْﻘَﻴُّﻮﻡُ ﻭَﺍَﺗُﻮﺏُ ﺇِﻟَﻴْﻪِ تَوْبَةَ عَبْدٍ ظَالِمٍ لاَيَمْلِكُ لِنَفْسِهِ ضَرًّا وَلاَ نَفْعًا وَلاَ مَوْتًا وَلاَ حَيَاةً وَلاَ نُشُوْرًا."
+          },
+          {
+            label: "3. Doa Tolak Bala' Mubram (3x)",
+            arabic: "3. بِسْمِ الله الرَّحْمَنِ الرَّحِيْمِ. عَلَى سَيِّدِنَا محمَّدٍ وَّ عَلَى ألهِ وَصَحْبِهِ وَ سَلِّمْ.  نَسْتَغْفِرُ اللهَ الْعَظِيْمَ الَّذِيْ لاَإِلَهَ إِلاَّ هُوَ الْحَيُّ القَي ُّوْمُ وَنَتُوْبُ إلَيْهِ تَوْبَةَ عَبْدٍ ظَالِمٍ لاَيَمْلِكُ لِنَفْسِهِ ضَرًا وَلاَ نَفْعًا وَلاَ حَيَاةً وَلاَ مَوْتًا وَلاَ نُشُوْرًا. اللَّهُمَّ صَلِّيْ عَلَى سَيِّدِنَا محمَّدٍ. وَادْفَعْنَا مِنَ الْبَلاَءِ الْمُبْرَامِ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِير. اللَّهُمَّ إِنَّا نَعُوْذُ بِكَلِمَاتِ التَّآمَّاتِ كُلِّهَا مِنَ الرَّيْح ِ الْأَحْمَرِ وَمِنَ الدَّآءِ الْأَكْبَرِ فِيْ نَفْسِنَا وَدَمِّنَا وِلحمِنَا وَعَظْمِنَا وَجُلُوْدِنَا وَعُرُوْقِنَا. سُبْحَانَكَ إِذَا قَضَيْتَ مَرًّا أَنْ يَقُوْلَ لَهُ كُنْ فَيَكُوْنُ. الله أَكْبَرُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّحِمِيْنَ ٣ مرات.",
+            repeat: 3,
+            repeatLabel: "Doa Tolak Bala Mubram (Safar)"
+          },
+          {
+            label: "4. Doa Tawassul Ahlul Bait (Bisirril Hasani wa Akhiha)",
+            arabic: "4. اللَّهُمَّ يَا شَدِيْدَ الْقَوِيَّ وَيَا شَدِيْدَ الْمَحَالِ يَا عَزِيْزُ يَا مَ نْ ذَلَّتْ لِعِزَّتِكَ جمِيْعَ  خَلْقِكَ يَا مُحِسِنُ يَا مُجْمِلُ يَا مُتَفَضِّلُ يَا مُنْعِمُ يَا مُكْرِمُ يَا مَنْ لآاِلَ هَ إِلاَّ أَنْتَ ارْحَمْنَا بِرَحْمًتِكَ يَا أرْحَمَ الرَّاحِمِيْنَ. اللَّهُمَّ بِسِرِّ الْحَسَنِ وَاَخِيْهَا وَجَدِّهَا وَاَبِيْهِ وَاُمِّهِ وَبَنِيْهِ اكْفِنَا شَرَّ هَذَا الْيَوْمِ وَمَا يَنْزِلُ فِيْهِ يَاكَافِيَ الْمُهِمَّاتِ يَادَافِعَ الْبَلِيَّاتِ فَسَيَكْف ِيْكَهُمُ اللهِ وَهُوَ السَّمِيْعُ الْعَلِيْمِ وَحَسْبُنَا اللهُ وَنِعْمَ الْوَكِيْلُ وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِا اللهِ الْعَلِيِّ الْعَظِيْمِ. وَ صَلَّ اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَّ عَلَى أَلِهِ وَصَحْبِهِ وَ سَلِّمْ."
+          }
+        ]
+      },
+      {
+        id: 20,
+        category: 'bulanan',
+        categoryName: 'Bulanan & Tahunan',
+        title: "Doa Bulan Rajab & Bulan Sya'ban",
+        arabicTitle: "دعاء شهر رجب & دعاء شهر شعبان",
+        subtitle: "Doa menyambut bulan Rajab dan Sya'ban menuju bulan suci Ramadhan",
+        blocks: [
+          {
+            label: "Doa Bulan Rajab (دعاء شهر رجب)",
+            arabic: "اللَّهُمَّ بَارِكْ لَنَا فِيْ رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ"
+          },
+          {
+            label: "Doa Bulan Sya'ban 1 — Permohonan Keamanan & Ridha Ar-Rahman",
+            arabic: "اللَّهُمَّ أَدْخِلْهُ عَلَيْنَا بِالأَمْنِ وَالإِيْمَانِ، وَالسَّلَامَةِ وَالإِسْلَامِ، وَجِوَارٍ مِنَ الشَّيطَانِ، وَرِضوَانٍ مِنَ الرَّحمَنِ"
+          },
+          {
+            label: "Doa Bulan Sya'ban 2 — Doa Melihat Hilal / Awal Bulan",
+            arabic: "اللَّهُمَّ أَهْلِلْهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ وَالسَّلاَمَةِ وَالإِسْلاَمِ رَبِّى وَرَبُّكَ اللَّهُ"
+          },
+          {
+            label: "Doa Bulan Sya'ban 3 — Keberkahan Menuju Ramadhan",
+            arabic: "اللَّهُمَّ بَارِكْ لَنَا فِيْ رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ"
+          }
+        ]
+      },
+      {
+        id: 21,
+        category: 'tawassul',
+        categoryName: 'Mars & Identitas',
+        title: "Mars Perjuangan Santri Darul Hukumaini",
+        arabicTitle: "نشيد معهد دار الحكومين",
+        subtitle: "Lirik resmi lagu mars perjuangan santri Ma'had Darul Hukumaini",
+        blocks: [
+          { label: "Bait 1", lyrics: "Berjuang beramal membangun bangsa\nMenuju kejayaan mulia\nWahai pemuda pemudi islam\nBangkitlah dengan iman dan taqwa (2x)" },
+          { label: "Bait 2", lyrics: "Darul Hukumaini wadah kami\nBerjuang beramal membangun ummat\nDibawah panji dakwah islami\nIkhlas tawaddhu’ semangat kami (2x)" },
+          { label: "Bait 3 (Reff)", lyrics: "Berjuang beramal membangun bangsa\nMenuju kejayaan mulia\nWahai pemuda pemudi islam\nBangkitlah dengan iman dan taqwa (2x)" },
+          { label: "Bait 4", lyrics: "Jadikanlah hidupmu\nBermanfaat untuk ummat\nBangkitlah dengan akhlak mulia\nMenuju bahagia dunia akhirat (2x)" },
+          { label: "Bait 5 (Penutup)", lyrics: "Berjuang beramal membangun bangsa\nMenuju kejayaan mulia\nWahai pemuda pemudi islam\nBangkitlah dengan iman dan taqwa (2x)" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA LENGKAP 99 ASMAUL HUSNA (1 - 99) + MAKNA MENDALAM
+    // =========================================================================
+    const ASMAUL_HUSNA_DATA = [
+      { no: 1, arab: "الرَّحْمٰنُ", latin: "Ar-Rahman", arti: "Yang Maha Pengasih", desc: "Allah memiliki kasih sayang yang sangat luas meliputi seluruh makhluk-Nya di dunia tanpa terkecuali." },
+      { no: 2, arab: "الرَّحِيْمُ", latin: "Ar-Rahim", arti: "Yang Maha Penyayang", desc: "Allah melimpahkan rahmat dan kasih sayang khusus yang abadi bagi hamba-hamba-Nya yang beriman di akhirat." },
+      { no: 3, arab: "الْمَلِكُ", latin: "Al-Malik", arti: "Yang Maha Merajai", desc: "Allah adalah Penguasa mutlak atas seluruh alam semesta, tidak membutuhkan sesuatu apa pun." },
+      { no: 4, arab: "الْقُدُّوْسُ", latin: "Al-Quddus", arti: "Yang Maha Suci", desc: "Allah tersucikan dari segala sifat kekurangan, cela, dan penyerupaan dengan makhluk." },
+      { no: 5, arab: "السَّلَامُ", latin: "As-Salam", arti: "Yang Maha Memberi Kesejahteraan", desc: "Allah sumber segala keselamatan, kedamaian, dan kesejahteraan bagi seluruh ciptaan-Nya." },
+      { no: 6, arab: "الْمُؤْمِنُ", latin: "Al-Mu'min", arti: "Yang Maha Memberi Keamanan", desc: "Allah yang menganugerahkan rasa aman dan ketenteraman di hati para hamba-Nya." },
+      { no: 7, arab: "الْمُهَيْمِنُ", latin: "Al-Muhaimin", arti: "Yang Maha Mengatur & Memelihara", desc: "Allah mengawasi, menjaga, dan memelihara segala urusan makhluk-Nya dengan sempurna." },
+      { no: 8, arab: "الْعَزِيْزُ", latin: "Al-'Aziz", arti: "Yang Maha Perkasa", desc: "Allah memiliki kemuliaan dan keperkasaan yang tidak dapat dikalahkan oleh siapa pun." },
+      { no: 9, arab: "الْجَبَّارُ", latin: "Al-Jabbar", arti: "Yang Memiliki Mutlak Kegagahan", desc: "Allah yang berkuasa memaksakan kehendak-Nya serta memulihkan hati yang hancur." },
+      { no: 10, arab: "الْمُتَكَبِّرُ", latin: "Al-Mutakabbir", arti: "Yang Maha Megah", desc: "Allah pemilik segala kebesaran dan keagungan yang melampaui seluruh makhluk." },
+      { no: 11, arab: "الْخَالِقُ", latin: "Al-Khaliq", arti: "Yang Maha Pencipta", desc: "Allah yang menciptakan seluruh alam semesta dari ketiadaan dengan perencanaan sempurna." },
+      { no: 12, arab: "الْبَارِئُ", latin: "Al-Bari'", arti: "Yang Maha Melepaskan / Membentuk", desc: "Allah yang mengadakan makhluk hidup dengan bentuk yang serasi dan seimbang." },
+      { no: 13, arab: "الْمُصَوِّرُ", latin: "Al-Mushawwir", arti: "Yang Maha Membentuk Rupa", desc: "Allah yang memberikan rupa, ciri khas, dan keindahan unik pada setiap ciptaan-Nya." },
+      { no: 14, arab: "الْغَفَّارُ", latin: "Al-Ghaffar", arti: "Yang Maha Pengampun", desc: "Allah yang senantiasa mengampuni dosa hamba-Nya berulang kali dan menutupi aibnya." },
+      { no: 15, arab: "الْقَهَّارُ", latin: "Al-Qahhar", arti: "Yang Maha Menundukkan", desc: "Allah yang menundukkan segala sesuatu di bawah kekuasaan dan kehendak-Nya." },
+      { no: 16, arab: "الْوَهَّابُ", latin: "Al-Wahhab", arti: "Yang Maha Pemberi Karunia", desc: "Allah yang memberi karunia secara terus-menerus tanpa mengharap imbalan apa pun." },
+      { no: 17, arab: "الرَّزَّاقُ", latin: "Ar-Razzaq", arti: "Yang Maha Pemberi Rezeki", desc: "Allah yang menjamin dan melimpahkan rezeki lahir maupun batin kepada seluruh makhluk." },
+      { no: 18, arab: "الْفَتَّاحُ", latin: "Al-Fattah", arti: "Yang Maha Pembuka Rahmat", desc: "Allah yang membukakan pintu-pintu rezeki, ilmu, pertolongan, dan jalan keluar." },
+      { no: 19, arab: "اَلْعَلِيْمُ", latin: "Al-'Alim", arti: "Yang Maha Mengetahui", desc: "Ilmu Allah meliputi segala yang tampak maupun tersembunyi, masa lalu hingga masa depan." },
+      { no: 20, arab: "الْقَابِضُ", latin: "Al-Qabidh", arti: "Yang Maha Menyempitkan", desc: "Allah yang menahan atau menyempitkan rezeki dan kelapangan sesuai hikmah-Nya." },
+      { no: 21, arab: "الْبَاسِطُ", latin: "Al-Basith", arti: "Yang Maha Melapangkan", desc: "Allah yang melapangkan rezeki, hati, dan rahmat bagi siapa saja yang dikehendaki-Nya." },
+      { no: 22, arab: "الْخَافِضُ", latin: "Al-Khafidh", arti: "Yang Maha Merendahkan", desc: "Allah yang merendahkan derajat orang-orang yang sombong dan menentang kebenaran." },
+      { no: 23, arab: "الرَّافِعُ", latin: "Ar-Rafi'", arti: "Yang Maha Meninggikan", desc: "Allah yang meninggikan derajat orang-orang beriman dan berilmu di dunia maupun akhirat." },
+      { no: 24, arab: "الْمُعِزُّ", latin: "Al-Mu'izz", arti: "Yang Maha Memuliakan", desc: "Allah yang menganugerahkan kemuliaan dan kehormatan kepada hamba yang taat kepada-Nya." },
+      { no: 25, arab: "الْمُذِلُّ", latin: "Al-Mudzill", arti: "Yang Maha Menghinakan", desc: "Allah yang menghinakan siapa saja yang berpaling dan menyombongkan diri dari perintah-Nya." },
+      { no: 26, arab: "السَّمِيْعُ", latin: "As-Sami'", arti: "Yang Maha Mendengar", desc: "Allah mendengar segala bisikan hati, doa lirih, maupun suara di seluruh penjuru semesta." },
+      { no: 27, arab: "الْبَصِيْرُ", latin: "Al-Bashir", arti: "Yang Maha Melihat", desc: "Allah melihat segala sesuatu sekecil apa pun tanpa terhalang kegelapan atau jarak." },
+      { no: 28, arab: "الْحَكَمُ", latin: "Al-Hakam", arti: "Yang Maha Menetapkan", desc: "Allah hakim tertinggi yang menetapkan hukum dan keputusan dengan seadil-adilnya." },
+      { no: 29, arab: "الْعَدْلُ", latin: "Al-'Adl", arti: "Yang Maha Adil", desc: "Allah tidak pernah berbuat zalim sedikit pun dan menempatkan segala sesuatu pada tempatnya." },
+      { no: 30, arab: "اللَّطِيْفُ", latin: "Al-Lathif", arti: "Yang Maha Lembut", desc: "Allah Maha Lembut dalam mengatur urusan hamba-Nya dengan cara yang halus dan penuh kebaikan." },
+      { no: 31, arab: "الْخَبِيْرُ", latin: "Al-Khabir", arti: "Yang Maha Mengenal / Mengetahui Rahasia", desc: "Allah mengetahui hakikat terdalam dari setiap perkara yang tersembunyi di dalam dada." },
+      { no: 32, arab: "الْحَلِيْمُ", latin: "Al-Halim", arti: "Yang Maha Penyantun", desc: "Allah tidak tergesa-gesa menghukum hamba yang bersalah, melainkan memberi kesempatan bertaubat." },
+      { no: 33, arab: "الْعَظِيْمُ", latin: "Al-'Azhim", arti: "Yang Maha Agung", desc: "Keagungan zat dan sifat Allah melampaui segala batas jangkauan akal manusia." },
+      { no: 34, arab: "الْغَفُوْرُ", latin: "Al-Ghafur", arti: "Yang Maha Memberi Pengampunan", desc: "Ampunan Allah jauh lebih luas daripada dosa-dosa hamba yang memohon ampun kepada-Nya." },
+      { no: 35, arab: "الشَّكُوْرُ", latin: "Asy-Syakur", arti: "Yang Maha Pembalas Budi", desc: "Allah melipatgandakan pahala atas amal kebaikan hamba-Nya meskipun amal itu sedikit." },
+      { no: 36, arab: "الْعَلِيُّ", latin: "Al-'Aliyy", arti: "Yang Maha Tinggi", desc: "Allah Maha Tinggi kedudukan, kekuasaan, dan kemuliaan-Nya di atas segala sesuatu." },
+      { no: 37, arab: "الْكَبِيْرُ", latin: "Al-Kabir", arti: "Yang Maha Besar", desc: "Allah Maha Besar dalam zat dan kekuasaan-Nya; segala selain-Nya kecil di hadapan-Nya." },
+      { no: 38, arab: "الْحَفِيْظُ", latin: "Al-Hafizh", arti: "Yang Maha Memelihara", desc: "Allah menjaga langit, bumi, amal perbuatan hamba, serta melindungi orang-orang beriman." },
+      { no: 39, arab: "الْمُقِيْتُ", latin: "Al-Muqit", arti: "Yang Maha Pemberi Kecukupan", desc: "Allah yang menyediakan kebutuhan pokok dan kekuatan bagi setiap makhluk hidup." },
+      { no: 40, arab: "الْحَسِيْبُ", latin: "Al-Hasib", arti: "Yang Maha Membuat Perhitungan", desc: "Allah yang mencukupi kebutuhan hamba-Nya dan menghitung seluruh amal dengan teliti." },
+      { no: 41, arab: "الْجَلِيْلُ", latin: "Al-Jalil", arti: "Yang Maha Luhur", desc: "Allah memiliki sifat-sifat keagungan, kemuliaan, dan kesempurnaan yang mutlak." },
+      { no: 42, arab: "الْكَرِيْمُ", latin: "Al-Karim", arti: "Yang Maha Pemurah", desc: "Allah Maha Mulia lagi Maha Pemurah yang memberi sebelum diminta dan melebihi harapan." },
+      { no: 43, arab: "الرَّقِيْبُ", latin: "Ar-Raqib", arti: "Yang Maha Mengawasi", desc: "Allah senantiasa mengawasi setiap gerak-gerik dan lintasan hati seluruh makhluk." },
+      { no: 44, arab: "الْمُجِيْبُ", latin: "Al-Mujib", arti: "Yang Maha Mengabulkan", desc: "Allah sangat dekat dan memperkenankan doa hamba yang memohon dengan tulus." },
+      { no: 45, arab: "الْوَاسِعُ", latin: "Al-Wasi'", arti: "Yang Maha Luas", desc: "Rahmat, ilmu, ampunan, dan kekuasaan Allah sangat luas tak bertepi." },
+      { no: 46, arab: "الْحَكِيْمُ", latin: "Al-Hakim", arti: "Yang Maha Bijaksana", desc: "Setiap ketetapan dan penciptaan Allah mengandung hikmah dan kebijaksanaan tertinggi." },
+      { no: 47, arab: "الْوَدُوْدُ", latin: "Al-Wadud", arti: "Yang Maha Mengasihi", desc: "Allah mencintai hamba-hamba-Nya yang shalih dan menanamkan rasa cinta di hati mereka." },
+      { no: 48, arab: "الْمَجِيْدُ", latin: "Al-Majid", arti: "Yang Maha Mulia", desc: "Allah pemilik kemuliaan agung dan kebaikan yang melimpah ruah." },
+      { no: 49, arab: "الْبَاعِثُ", latin: "Al-Ba'its", arti: "Yang Maha Membangkitkan", desc: "Allah yang membangkitkan manusia dari alam kubur pada hari kiamat serta membangkitkan semangat iman." },
+      { no: 50, arab: "الشَّهِيْدُ", latin: "Asy-Syahid", arti: "Yang Maha Menyaksikan", desc: "Allah menjadi saksi atas segala peristiwa dan kebenaran di seluruh alam semesta." },
+      { no: 51, arab: "الْحَقُّ", latin: "Al-Haqq", arti: "Yang Maha Benar", desc: "Keberadaan, firman, dan janji Allah adalah kebenaran sejati yang tidak pernah berubah." },
+      { no: 52, arab: "الْوَكِيْلُ", latin: "Al-Wakil", arti: "Yang Maha Memelihara / Penyerahan Diri", desc: "Allah sebaik-baik tempat bersandar dan menyerahkan segala urusan bagi orang yang bertawakal." },
+      { no: 53, arab: "الْقَوِيُّ", latin: "Al-Qawiyy", arti: "Yang Maha Kuat", desc: "Allah pemilik kekuatan mutlak yang tidak pernah lemah atau lelah sedikit pun." },
+      { no: 54, arab: "الْمَتِيْنُ", latin: "Al-Matin", arti: "Yang Maha Kokoh", desc: "Kekuatan dan keteguhan Allah sangat kokoh dan tak tergoyahkan." },
+      { no: 55, arab: "الْوَلِيُّ", latin: "Al-Waliyy", arti: "Yang Maha Melindungi", desc: "Allah adalah penolong dan pelindung setia bagi hamba-hamba-Nya yang beriman." },
+      { no: 56, arab: "الْحَمِيْدُ", latin: "Al-Hamid", arti: "Yang Maha Terpuji", desc: "Allah berhak atas segala pujian dalam keadaan suka maupun duka." },
+      { no: 57, arab: "الْمُحْصِي", latin: "Al-Muhshi", arti: "Yang Maha Menghitung", desc: "Allah menghitung dan mencatat segala sesuatu di alam semesta dengan sangat rinci." },
+      { no: 58, arab: "الْمُبْدِئُ", latin: "Al-Mubdi'", arti: "Yang Maha Memulai", desc: "Allah yang memulai penciptaan segala sesuatu tanpa contoh sebelumnya." },
+      { no: 59, arab: "الْمُعِيْدُ", latin: "Al-Mu'id", arti: "Yang Maha Mengembalikan", desc: "Allah yang mengembalikan kehidupan makhluk setelah kematian pada hari kebangkitan." },
+      { no: 60, arab: "الْمُحْيِي", latin: "Al-Muhyi", arti: "Yang Maha Menghidupkan", desc: "Allah yang memberi kehidupan kepada makhluk serta menghidupkan hati dengan iman." },
+      { no: 61, arab: "الْمُمِيْتُ", latin: "Al-Mumit", arti: "Yang Maha Mematikan", desc: "Allah yang menetapkan ajal dan mematikan setiap yang bernyawa." },
+      { no: 62, arab: "الْحَيُّ", latin: "Al-Hayy", arti: "Yang Maha Hidup", desc: "Allah hidup kekal abadi dengan kehidupan yang sempurna tanpa permulaan dan akhir." },
+      { no: 63, arab: "الْقَيُّوْمُ", latin: "Al-Qayyum", arti: "Yang Maha Mandiri", desc: "Allah berdiri sendiri dan senantiasa mengurus seluruh makhluk-Nya tanpa henti." },
+      { no: 64, arab: "الْوَاجِدُ", latin: "Al-Wajid", arti: "Yang Maha Penemu / Kaya", desc: "Allah menemukan apa saja yang dikehendaki-Nya dan tidak pernah kekurangan sesuatu apa pun." },
+      { no: 65, arab: "الْمَاجِدُ", latin: "Al-Majid", arti: "Yang Maha Mulia", desc: "Allah memiliki keluhuran sifat dan kemurahan hati yang tak terbatas." },
+      { no: 66, arab: "الْوَاحِدُ", latin: "Al-Wahid", arti: "Yang Maha Tunggal", desc: "Allah Maha Esa dalam zat, sifat, dan perbuatan-Nya; tiada sekutu bagi-Nya." },
+      { no: 67, arab: "اَلْاَحَدُ", latin: "Al-Ahad", arti: "Yang Maha Esa", desc: "Keesaan Allah yang mutlak, tidak terbagi dan tidak ada satu pun yang setara dengan-Nya." },
+      { no: 68, arab: "الصَّمَدُ", latin: "Ash-Shamad", arti: "Yang Maha Dibutuhkan", desc: "Allah tempat bergantung dan memohon segala harapan bagi seluruh makhluk." },
+      { no: 69, arab: "الْقَادِرُ", latin: "Al-Qadir", arti: "Yang Maha Menentukan / Berkuasa", desc: "Allah berkuasa penuh melakukan segala sesuatu sesuai kehendak-Nya." },
+      { no: 70, arab: "الْمُقْتَدِرُ", latin: "Al-Muqtadir", arti: "Yang Maha Berkuasa", desc: "Allah memiliki kekuasaan sempurna untuk mewujudkan setiap ketetapan-Nya." },
+      { no: 71, arab: "الْمُقَدِّمُ", latin: "Al-Muqaddim", arti: "Yang Maha Mendahulukan", desc: "Allah mendahulukan apa dan siapa saja yang dikehendaki-Nya sesuai hikmah-Nya." },
+      { no: 72, arab: "الْمُؤَخِّرُ", latin: "Al-Mu'akhkhir", arti: "Yang Maha Mengakhirkan", desc: "Allah mengakhirkan atau menangguhkan sesuatu menurut kebijaksanaan-Nya." },
+      { no: 73, arab: "الْأَوَّلُ", latin: "Al-Awwal", arti: "Yang Maha Awal", desc: "Allah telah ada sebelum segala sesuatu ada, tanpa permulaan." },
+      { no: 74, arab: "الْآخِرُ", latin: "Al-Akhir", arti: "Yang Maha Akhir", desc: "Allah tetap kekal abadi setelah seluruh makhluk binasa, tanpa kesudahan." },
+      { no: 75, arab: "الظَّاهِرُ", latin: "Azh-Zhahir", arti: "Yang Maha Nyata", desc: "Keberadaan dan kekuasaan Allah tampak nyata melalui tanda-tanda ciptaan-Nya." },
+      { no: 76, arab: "الْبَاطِنُ", latin: "Al-Bathin", arti: "Yang Maha Ghaib", desc: "Zat Allah tidak dapat dijangkau oleh penglihatan mata di dunia, namun dekat dengan hati hamba-Nya." },
+      { no: 77, arab: "الْوَالِي", latin: "Al-Wali", arti: "Yang Maha Memerintah", desc: "Allah yang menguasai, mengatur, dan memimpin seluruh urusan alam semesta." },
+      { no: 78, arab: "الْمُتَعَالِي", latin: "Al-Muta'ali", arti: "Yang Maha Tinggi", desc: "Allah Maha Tinggi di atas segala sifat makhluk dan persangkaan manusia." },
+      { no: 79, arab: "الْبَرُّ", latin: "Al-Barr", arti: "Yang Maha Penderma", desc: "Allah sumber segala kebaikan yang melimpahkan anugerah luas kepada hamba-Nya." },
+      { no: 80, arab: "التَّوَّابُ", latin: "At-Tawwab", arti: "Yang Maha Penerima Taubat", desc: "Allah membukakan pintu taubat dan menerima penyesalan hamba yang kembali kepada-Nya." },
+      { no: 81, arab: "الْمُنْتَقِمُ", latin: "Al-Muntaqim", arti: "Yang Maha Pemberi Balasan", desc: "Allah menimpakan balasan yang adil kepada orang-orang zalim yang enggan bertaubat." },
+      { no: 82, arab: "الْعَفُوُّ", latin: "Al-'Afuww", arti: "Yang Maha Pemaaf", desc: "Allah menghapuskan catatan dosa hamba-Nya seolah-olah dosa itu tidak pernah ada." },
+      { no: 83, arab: "الرَّؤُوْفُ", latin: "Ar-Ra'uf", arti: "Yang Maha Pengasuh / Belas Kasih", desc: "Allah memiliki belas kasih yang sangat mendalam terhadap hamba-hamba-Nya." },
+      { no: 84, arab: "مَالِكُ الْمُلْكِ", latin: "Malikul Mulk", arti: "Yang Maha Penguasa Kerajaan", desc: "Allah pemilik mutlak seluruh kerajaan langit dan bumi yang memberi dan mencabut kekuasaan." },
+      { no: 85, arab: "ذُو الْجَلَالِ وَالْإِكْرَامِ", latin: "Dzul Jalali wal Ikram", arti: "Yang Memiliki Kebesaran dan Kemuliaan", desc: "Allah pemilik keagungan yang wajib diagungkan serta kemurahan yang melimpah." },
+      { no: 86, arab: "الْمُقْسِطُ", latin: "Al-Muqsith", arti: "Yang Maha Pemberi Keadilan", desc: "Allah menegakkan keadilan dan menolong orang yang terzalimi." },
+      { no: 87, arab: "الْجَامِعُ", latin: "Al-Jami'", arti: "Yang Maha Mengumpulkan", desc: "Allah yang mengumpulkan seluruh manusia pada hari kiamat serta menyatukan hati orang beriman." },
+      { no: 88, arab: "الْغَنِيُّ", latin: "Al-Ghaniyy", arti: "Yang Maha Kaya", desc: "Allah Maha Kaya yang tidak memerlukan bantuan dari siapa pun, sedangkan semua makhluk butuh kepada-Nya." },
+      { no: 89, arab: "الْمُغْنِي", latin: "Al-Mughni", arti: "Yang Maha Pemberi Kekayaan", desc: "Allah yang mencukupkan dan menganugerahkan kekayaan lahir batin kepada hamba-Nya." },
+      { no: 90, arab: "الْمَانِعُ", latin: "Al-Mani'", arti: "Yang Maha Mencegah", desc: "Allah yang mencegah keburukan dan mara bahaya menimpa hamba yang dilindungi-Nya." },
+      { no: 91, arab: "الضَّارُّ", latin: "Adh-Dharr", arti: "Yang Maha Penimpa Kemudharatan", desc: "Tidak ada mudharat atau ujian yang terjadi kecuali atas izin dan hikmah Allah." },
+      { no: 92, arab: "النَّافِعُ", latin: "An-Nafi'", arti: "Yang Maha Memberi Manfaat", desc: "Allah sumber segala manfaat, keberkahan, dan kebaikan bagi makhluk-Nya." },
+      { no: 93, arab: "النُّوْرُ", latin: "An-Nur", arti: "Yang Maha Bercahaya", desc: "Allah yang menerangi langit dan bumi serta menyinari hati hamba-Nya dengan petunjuk." },
+      { no: 94, arab: "الْهَادِي", latin: "Al-Hadi", arti: "Yang Maha Pemberi Petunjuk", desc: "Allah yang membimbing hamba-Nya menuju jalan kebenaran dan keselamatan." },
+      { no: 95, arab: "الْبَدِيْعُ", latin: "Al-Badi'", arti: "Yang Maha Pencipta Keindahan", desc: "Allah menciptakan alam semesta dengan keindahan menakjubkan tanpa contoh sebelumnya." },
+      { no: 96, arab: "الْبَاقِي", latin: "Al-Baqi", arti: "Yang Maha Kekal", desc: "Allah kekal abadi selamanya tanpa pernah mengalami perubahan atau kefanaan." },
+      { no: 97, arab: "الْوَارِثُ", latin: "Al-Warits", arti: "Yang Maha Pewaris", desc: "Allah tetap ada setelah seluruh makhluk tiada dan mewarisi segala sesuatu." },
+      { no: 98, arab: "الرَّشِيْدُ", latin: "Ar-Rasyid", arti: "Yang Maha Pandai / Membimbing", desc: "Allah membimbing seluruh urusan alam semesta dengan ketepatan dan kebijaksanaan sempurna." },
+      { no: 99, arab: "الصَّبُوْرُ", latin: "Ash-Shabur", arti: "Yang Maha Sabar", desc: "Allah tidak tergesa-gesa menyiksa hamba yang bermaksiat, senantiasa memberi waktu untuk kembali." }
+    ];
+
+    // Palet Warna Jewel-Tone & Pastel Elegan untuk Kartu Asmaul Husna
+    const ASMA_PALETTES = [
+      {
+        card: "bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/80 dark:from-emerald-950/80 dark:via-teal-950/70 dark:to-slate-900 border-emerald-200/80 dark:border-emerald-700/50",
+        badge: "bg-emerald-600/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+        arab: "text-emerald-800 dark:text-emerald-300",
+        accent: "text-emerald-700 dark:text-emerald-400"
+      },
+      {
+        card: "bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-100/80 dark:from-blue-950/80 dark:via-indigo-950/70 dark:to-slate-900 border-blue-200/80 dark:border-blue-700/50",
+        badge: "bg-blue-600/10 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+        arab: "text-blue-900 dark:text-sky-300",
+        accent: "text-blue-700 dark:text-sky-400"
+      },
+      {
+        card: "bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100/80 dark:from-amber-950/80 dark:via-orange-950/70 dark:to-slate-900 border-amber-200/80 dark:border-amber-700/50",
+        badge: "bg-amber-600/10 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300",
+        arab: "text-amber-900 dark:text-amber-300",
+        accent: "text-amber-700 dark:text-amber-400"
+      },
+      {
+        card: "bg-gradient-to-br from-purple-50 via-fuchsia-50 to-violet-100/80 dark:from-purple-950/80 dark:via-violet-950/70 dark:to-slate-900 border-purple-200/80 dark:border-purple-700/50",
+        badge: "bg-purple-600/10 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300",
+        arab: "text-purple-900 dark:text-purple-300",
+        accent: "text-purple-700 dark:text-purple-400"
+      },
+      {
+        card: "bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100/80 dark:from-rose-950/80 dark:via-pink-950/70 dark:to-slate-900 border-rose-200/80 dark:border-rose-700/50",
+        badge: "bg-rose-600/10 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300",
+        arab: "text-rose-900 dark:text-rose-300",
+        accent: "text-rose-700 dark:text-rose-400"
+      },
+      {
+        card: "bg-gradient-to-br from-cyan-50 via-teal-50 to-cyan-100/80 dark:from-cyan-950/80 dark:via-teal-950/70 dark:to-slate-900 border-cyan-200/80 dark:border-cyan-700/50",
+        badge: "bg-cyan-600/10 text-cyan-800 dark:bg-cyan-500/20 dark:text-cyan-300",
+        arab: "text-cyan-900 dark:text-cyan-300",
+        accent: "text-cyan-700 dark:text-cyan-400"
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & STORAGE
+    // =========================================================================
+    let state = {
+      currentTab: 'beranda',
+      previousTab: 'beranda',
+      currentChapterIdx: 0,
+      selectedCategory: 'all',
+      bookmarks: JSON.parse(localStorage.getItem('aurad_bookmarks') || '[]'),
+      lastReadIdx: parseInt(localStorage.getItem('aurad_last_read') || '0', 10),
+      arabicSize: localStorage.getItem('aurad_arab_size') || 'md',
+      arabicFont: localStorage.getItem('aurad_arab_font') || 'amiri',
+      darkMode: localStorage.getItem('aurad_dark_mode') === 'true',
+      quran: {
+        surahs: [],
+        currentSurahNumber: null,
+        isReadingSurah: false,
+        showTranslation: localStorage.getItem('aurad_quran_trans') !== 'false',
+        cache: {}
+      },
+      asma: {
+        font: localStorage.getItem('aurad_asma_font') || 'ruqaa',
+        viewMode: 'grid',
+        focusIndex: 0,
+        modalIndex: 0,
+        dzikirCount: 0,
+        dzikirTarget: 33,
+        searchQuery: ''
+      },
+      tasbih: {
+        count: parseInt(localStorage.getItem('aurad_tasbih_count') || '0', 10),
+        target: parseInt(localStorage.getItem('aurad_tasbih_target') || '33', 10),
+        rounds: parseInt(localStorage.getItem('aurad_tasbih_rounds') || '0', 10),
+        name: localStorage.getItem('aurad_tasbih_name') || 'Dzikir Umum',
+        arabic: localStorage.getItem('aurad_tasbih_arabic') || 'سُبْحَانَ اللهِ وَبِحَمْدِهِ'
+      }
+    };
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      applyArabicSettings();
+      renderHomeQuickChapters();
+      renderChapterList();
+      renderSavedList();
+      updateSavedBadge();
+      updateLastReadUI();
+      updateTasbihUI();
+      loadSurahList();
+      initAsmaulHusna();
+      lucide.createIcons();
+      initWelcomeModal();
+    });
+
+    // =========================================================================
+    // FLOATING WELCOME MODAL (AHLAN WA SAHLAN)
+    // =========================================================================
+    function initWelcomeModal() {
+      const hasSeenWelcome = sessionStorage.getItem('aurad_welcome_shown');
+      if (!hasSeenWelcome) {
+        const modal = document.getElementById('welcomeModal');
+        const card = document.getElementById('welcomeModalCard');
+        if (modal && card) {
+          modal.classList.remove('hidden');
+          modal.classList.add('welcome-backdrop-enter');
+          card.classList.add('welcome-card-enter');
+          lucide.createIcons();
+        }
+      }
+    }
+
+    function closeWelcomeModal() {
+      const modal = document.getElementById('welcomeModal');
+      if (!modal) return;
+      sessionStorage.setItem('aurad_welcome_shown', 'true');
+      modal.style.transition = 'opacity 0.25s ease';
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.style.opacity = '';
+        modal.style.transition = '';
+      }, 240);
+    }
+
+    function handleWelcomeBackdropClick(event) {
+      if (event.target && event.target.id === 'welcomeModal') {
+        closeWelcomeModal();
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & VIEW SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      if (tabName !== 'reader') {
+        state.previousTab = tabName;
+      }
+      state.currentTab = tabName;
+
+      const views = ['beranda', 'katalog', 'reader', 'tasbih', 'tersimpan', 'pengaturan', 'quran', 'asmaulhusna'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      const targetEl = document.getElementById(`view-${tabName}`);
+      if (targetEl) targetEl.classList.remove('hidden');
+
+      if (tabName === 'quran' && !state.quran.isReadingSurah) {
+        showQuranListView();
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const btnTab = btn.getAttribute('data-tab');
+        if (btnTab === tabName || (tabName === 'reader' && btnTab === 'katalog')) {
+          btn.classList.remove('text-slate-400', 'dark:text-slate-500');
+          btn.classList.add('text-royal-600', 'dark:text-royal-400');
+        } else {
+          btn.classList.add('text-slate-400', 'dark:text-slate-500');
+          btn.classList.remove('text-royal-600', 'dark:text-royal-400');
+        }
+      });
+
+      const leftIcon = document.getElementById('headerLeftIcon');
+      if (tabName === 'reader' || (tabName === 'quran' && state.quran.isReadingSurah)) {
+        leftIcon.setAttribute('data-lucide', 'arrow-left');
+      } else {
+        leftIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+      }
+
+      if (tabName === 'tersimpan') renderSavedList();
+      if (tabName === 'katalog') renderChapterList();
+      if (tabName === 'asmaulhusna') renderAsmaGrid();
+
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleLeftHeaderAction() {
+      if (state.currentTab === 'reader') {
+        switchTab(state.previousTab || 'katalog');
+      } else if (state.currentTab === 'quran' && state.quran.isReadingSurah) {
+        showQuranListView();
+      } else {
+        toggleDarkMode();
+      }
+    }
+
+    // =========================================================================
+    // HOME QUICK CHAPTERS
+    // =========================================================================
+    function renderHomeQuickChapters() {
+      const container = document.getElementById('homeQuickChapters');
+      if (!container) return;
+      const featuredIds = [1, 6, 9, 10, 16, 21];
+      const items = featuredIds.map(id => AURAD_CHAPTERS.find(c => c.id === id)).filter(Boolean);
+
+      container.innerHTML = items.map(chap => {
+        const realIdx = AURAD_CHAPTERS.findIndex(c => c.id === chap.id);
+        return `
+          <div onclick="openChapter(${realIdx})" class="cursor-pointer p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/50 hover:bg-royal-50 dark:hover:bg-slate-700 border border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2.5 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-royal-600/10 text-royal-600 dark:text-royal-300 text-xs font-extrabold flex items-center justify-center shrink-0">${chap.id}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-800 dark:text-white truncate">${chap.title}</p>
+                <p class="font-amiri text-sm text-gold-600 dark:text-gold-400 truncate" dir="rtl">${chap.arabicTitle}</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 99 ASMAUL HUSNA ENGINE (COLORFUL CARDS, CALLIGRAPHY & FOCUS MODE)
+    // =========================================================================
+    function initAsmaulHusna() {
+      setAsmaFont(state.asma.font, false);
+      renderAsmaGrid();
+      renderAsmaFocusCard();
+    }
+
+    function getAsmaFontClass() {
+      if (state.asma.font === 'amiri') return 'asma-font-amiri';
+      if (state.asma.font === 'kufi') return 'asma-font-kufi';
+      return 'asma-font-ruqaa';
+    }
+
+    function setAsmaFont(fontKey, notify = true) {
+      state.asma.font = fontKey;
+      localStorage.setItem('aurad_asma_font', fontKey);
+
+      document.querySelectorAll('.asma-font-pill').forEach(btn => {
+        if (btn.getAttribute('data-asmafont') === fontKey) {
+          btn.className = 'asma-font-pill px-2.5 py-1 rounded-full font-bold bg-white text-slate-900 shadow-sm transition';
+        } else {
+          btn.className = 'asma-font-pill px-2.5 py-1 rounded-full font-semibold text-white/80 hover:text-white transition';
+        }
+      });
+
+      renderAsmaGrid();
+      renderAsmaFocusCard();
+      if (notify) showToast(`Kaligrafi: ${fontKey === 'ruqaa' ? "Aref Ruq'ah" : fontKey === 'kufi' ? 'Reem Kufi' : 'Amiri'}`);
+    }
+
+    function setAsmaViewMode(mode) {
+      state.asma.viewMode = mode;
+      const gridEl = document.getElementById('asmaGridContainer');
+      const focusEl = document.getElementById('asmaFocusContainer');
+      const gridBtn = document.getElementById('asmaModeGridBtn');
+      const focusBtn = document.getElementById('asmaModeFocusBtn');
+
+      if (mode === 'grid') {
+        gridEl.classList.remove('hidden');
+        focusEl.classList.add('hidden');
+        gridBtn.className = 'px-2.5 py-1 rounded-full font-bold bg-gold-500 text-slate-950 flex items-center gap-1 transition';
+        focusBtn.className = 'px-2.5 py-1 rounded-full font-semibold text-white/85 hover:text-white flex items-center gap-1 transition';
+      } else {
+        gridEl.classList.add('hidden');
+        focusEl.classList.remove('hidden');
+        focusBtn.className = 'px-2.5 py-1 rounded-full font-bold bg-gold-500 text-slate-950 flex items-center gap-1 transition';
+        gridBtn.className = 'px-2.5 py-1 rounded-full font-semibold text-white/85 hover:text-white flex items-center gap-1 transition';
+        renderAsmaFocusCard();
+      }
+      lucide.createIcons();
+    }
+
+    function filterAsmaulHusna(query) {
+      state.asma.searchQuery = query.trim().toLowerCase();
+      renderAsmaGrid();
+    }
+
+    function renderAsmaGrid() {
+      const container = document.getElementById('asmaGridContainer');
+      if (!container) return;
+
+      const q = state.asma.searchQuery;
+      const filtered = ASMAUL_HUSNA_DATA.filter(item => {
+        if (!q) return true;
+        return (
+          item.no.toString() === q ||
+          item.latin.toLowerCase().includes(q) ||
+          item.arti.toLowerCase().includes(q) ||
+          item.arab.includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center py-10 text-xs text-slate-400">Nama Allah tidak ditemukan untuk kata kunci tersebut.</div>`;
+        return;
+      }
+
+      const fontClass = getAsmaFontClass();
+
+      container.innerHTML = filtered.map((item) => {
+        const pal = ASMA_PALETTES[(item.no - 1) % ASMA_PALETTES.length];
+        return `
+          <div onclick="openAsmaDetailModal(${item.no - 1})" class="cursor-pointer relative overflow-hidden rounded-[22px] p-4 border shadow-soft hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 flex flex-col justify-between min-h-[168px] ${pal.card}">
+            <div class="asma-pattern absolute inset-0 opacity-[0.07] pointer-events-none ${pal.accent}"></div>
+            
+            <!-- Top Row: Number Badge & Sparkle -->
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${pal.badge}">${item.no}</span>
+              <span class="text-[10px] opacity-60 font-semibold ${pal.accent}">۞</span>
+            </div>
+
+            <!-- Center Calligraphic Arabic -->
+            <div class="relative z-10 py-2.5 text-center">
+              <p class="${fontClass} text-3xl sm:text-[34px] font-bold leading-snug drop-shadow-sm ${pal.arab}" dir="rtl">${item.arab}</p>
+            </div>
+
+            <!-- Bottom Latin & Meaning -->
+            <div class="relative z-10 text-center space-y-0.5 pt-1 border-t border-black/5 dark:border-white/10">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${item.latin}</h3>
+              <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300 line-clamp-2 leading-tight">${item.arti}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAsmaDetailModal(idx) {
+      state.asma.modalIndex = idx;
+      const item = ASMAUL_HUSNA_DATA[idx];
+      const pal = ASMA_PALETTES[idx % ASMA_PALETTES.length];
+      const fontClass = getAsmaFontClass();
+
+      const modal = document.getElementById('asmaDetailModal');
+      const card = document.getElementById('asmaModalCard');
+      card.className = `w-full max-w-md rounded-[28px] p-6 shadow-2xl border-2 relative overflow-hidden transition-all ${pal.card}`;
+
+      document.getElementById('asmaModalNumber').textContent = `#${item.no} dari 99 Asmaul Husna`;
+      const arabEl = document.getElementById('asmaModalArabic');
+      arabEl.className = `${fontClass} text-5xl sm:text-6xl font-bold leading-relaxed drop-shadow-sm ${pal.arab}`;
+      arabEl.textContent = item.arab;
+
+      document.getElementById('asmaModalLatin').textContent = item.latin;
+      document.getElementById('asmaModalMeaning').textContent = item.arti;
+      document.getElementById('asmaModalDesc').textContent = item.desc;
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAsmaDetailModal() {
+      document.getElementById('asmaDetailModal').classList.add('hidden');
+    }
+
+    function openAsmaInFocusMode() {
+      state.asma.focusIndex = state.asma.modalIndex;
+      state.asma.dzikirCount = 0;
+      closeAsmaDetailModal();
+      setAsmaViewMode('focus');
+    }
+
+    function copyModalAsma() {
+      const item = ASMAUL_HUSNA_DATA[state.asma.modalIndex];
+      copyPlainText(`${item.arab} — ${item.latin} (${item.arti}): ${item.desc}`, `${item.latin} berhasil disalin`);
+    }
+
+    function renderAsmaFocusCard() {
+      const idx = state.asma.focusIndex;
+      const item = ASMAUL_HUSNA_DATA[idx];
+      if (!item) return;
+
+      const pal = ASMA_PALETTES[idx % ASMA_PALETTES.length];
+      const fontClass = getAsmaFontClass();
+
+      const card = document.getElementById('asmaFocusCard');
+      if (card) {
+        card.className = `relative overflow-hidden rounded-[28px] p-6 shadow-lg border-2 transition-all duration-300 text-center space-y-4 ${pal.card}`;
+      }
+
+      document.getElementById('asmaFocusNumber').textContent = `#${item.no} dari 99`;
+      const arabEl = document.getElementById('asmaFocusArabic');
+      arabEl.className = `${fontClass} text-5xl sm:text-6xl font-bold leading-relaxed drop-shadow-sm select-all ${pal.arab}`;
+      arabEl.textContent = item.arab;
+
+      document.getElementById('asmaFocusLatin').textContent = item.latin;
+      document.getElementById('asmaFocusMeaning').textContent = item.arti;
+      document.getElementById('asmaFocusDesc').textContent = item.desc;
+      document.getElementById('asmaFocusDzikirCount').textContent = state.asma.dzikirCount;
+      document.getElementById('asmaFocusDzikirTarget').textContent = state.asma.dzikirTarget;
+    }
+
+    function navigateFocusAsma(delta) {
+      let next = state.asma.focusIndex + delta;
+      if (next < 0) next = ASMAUL_HUSNA_DATA.length - 1;
+      if (next >= ASMAUL_HUSNA_DATA.length) next = 0;
+      state.asma.focusIndex = next;
+      state.asma.dzikirCount = 0;
+      renderAsmaFocusCard();
+    }
+
+    function tapFocusAsmaDzikir() {
+      state.asma.dzikirCount += 1;
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (state.asma.dzikirCount === state.asma.dzikirTarget) {
+        if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+        showToast(`Alhamdulillah, tercapai ${state.asma.dzikirTarget}x!`);
+      }
+      renderAsmaFocusCard();
+    }
+
+    function cycleFocusDzikirTarget() {
+      const targets = [1, 33, 99];
+      const nextIdx = (targets.indexOf(state.asma.dzikirTarget) + 1) % targets.length;
+      state.asma.dzikirTarget = targets[nextIdx];
+      state.asma.dzikirCount = 0;
+      renderAsmaFocusCard();
+      showToast(`Target dzikir: ${state.asma.dzikirTarget}x`);
+    }
+
+    function resetFocusAsmaDzikir() {
+      state.asma.dzikirCount = 0;
+      renderAsmaFocusCard();
+    }
+
+    function copyCurrentFocusAsma() {
+      const item = ASMAUL_HUSNA_DATA[state.asma.focusIndex];
+      copyPlainText(`${item.arab} — ${item.latin} (${item.arti})`, `${item.latin} berhasil disalin`);
+    }
+
+    // =========================================================================
+    // CHAPTER CATALOG & READER (21 BAB AURAD)
+    // =========================================================================
+    function filterCategory(cat) {
+      state.selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'cat-pill active px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-royal-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'cat-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition';
+        }
+      });
+      renderChapterList();
+    }
+
+    function renderChapterList() {
+      const container = document.getElementById('chapterListContainer');
+      if (!container) return;
+
+      const filtered = state.selectedCategory === 'all'
+        ? AURAD_CHAPTERS
+        : AURAD_CHAPTERS.filter(c => c.category === state.selectedCategory);
+
+      container.innerHTML = filtered.map(chap => {
+        const realIdx = AURAD_CHAPTERS.findIndex(c => c.id === chap.id);
+        const isSaved = state.bookmarks.includes(chap.id);
+        return `
+          <div onclick="openChapter(${realIdx})" class="cursor-pointer bg-white dark:bg-slate-800/90 hover:bg-royal-50/40 dark:hover:bg-slate-800 rounded-[20px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                ${chap.id}
+              </div>
+              <div class="min-w-0 space-y-0.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-royal-600 dark:text-royal-400">${chap.categoryName}</span>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${chap.title}</h3>
+                <p class="font-amiri text-base text-gold-600 dark:text-gold-400 font-bold truncate" dir="rtl">${chap.arabicTitle}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isSaved ? '<i data-lucide="bookmark" class="w-4 h-4 text-gold-500 fill-current"></i>' : ''}
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openChapter(idx) {
+      if (idx < 0 || idx >= AURAD_CHAPTERS.length) return;
+      state.currentChapterIdx = idx;
+      state.lastReadIdx = idx;
+      localStorage.setItem('aurad_last_read', idx.toString());
+      updateLastReadUI();
+
+      const chap = AURAD_CHAPTERS[idx];
+      document.getElementById('readerBadge').textContent = `Bab ${chap.id} dari ${AURAD_CHAPTERS.length}`;
+      document.getElementById('readerCategoryTag').textContent = chap.categoryName;
+      document.getElementById('readerTitle').textContent = chap.title;
+      document.getElementById('readerArabicTitle').textContent = chap.arabicTitle;
+
+      updateReaderBookmarkIcon();
+
+      const blocksContainer = document.getElementById('readerBlocksContainer');
+      blocksContainer.innerHTML = chap.blocks.map((block, bIdx) => {
+        const hasRepeat = typeof block.repeat === 'number' && block.repeat > 1;
+        const safeLabel = (block.repeatLabel || block.label || chap.title).replace(/'/g, "\\'");
+        const safeArab = (block.arabic || '').split('\n')[0].replace(/'/g, "\\'");
+
+        return `
+          <div class="bg-white dark:bg-slate-800/95 rounded-[22px] p-4 sm:p-5 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-700/70">
+              <span class="text-xs font-bold text-royal-600 dark:text-royal-400">${block.label}</span>
+              <button onclick="copyChapterBlock(${idx}, ${bIdx})" class="p-1.5 rounded-lg text-slate-400 hover:text-royal-600 transition" title="Salin Bacaan">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            ${block.arabic ? `<p class="arabic-text text-slate-900 dark:text-white whitespace-pre-line" dir="rtl">${block.arabic}</p>` : ''}
+
+            ${block.lyrics ? `<p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed text-center py-2">${block.lyrics}</p>` : ''}
+
+            ${block.translation ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-700/70">${block.translation}</p>` : ''}
+
+            ${hasRepeat ? `
+              <div class="pt-2 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[11px] font-bold">Dibaca ${block.repeat}x</span>
+                <button onclick="openTasbihWithWirid('${safeLabel}', '${safeArab}', ${block.repeat})" class="px-3.5 py-1.5 rounded-full bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+                  <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
+                  <span>Hitung ${block.repeat}x di Tasbih</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('prevChapterBtn').disabled = idx === 0;
+      document.getElementById('nextChapterBtn').disabled = idx === AURAD_CHAPTERS.length - 1;
+
+      switchTab('reader');
+    }
+
+    function navigateChapter(delta) {
+      openChapter(state.currentChapterIdx + delta);
+    }
+
+    function continueLastRead() {
+      openChapter(state.lastReadIdx || 0);
+    }
+
+    function updateLastReadUI() {
+      const label = document.getElementById('lastReadLabel');
+      const chap = AURAD_CHAPTERS[state.lastReadIdx || 0];
+      if (label && chap) {
+        label.textContent = `Lanjutkan: ${chap.title}`;
+      }
+    }
+
+    function copyChapterBlock(chapIdx, blockIdx) {
+      const block = AURAD_CHAPTERS[chapIdx].blocks[blockIdx];
+      const text = block.arabic || block.lyrics || '';
+      copyPlainText(text, 'Bacaan berhasil disalin');
+    }
+
+    // =========================================================================
+    // BOOKMARKS / TERSIMPAN
+    // =========================================================================
+    function toggleCurrentBookmark() {
+      const chap = AURAD_CHAPTERS[state.currentChapterIdx];
+      if (!chap) return;
+
+      const idx = state.bookmarks.indexOf(chap.id);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Dihapus dari amalan tersimpan');
+      } else {
+        state.bookmarks.push(chap.id);
+        showToast('Amalan berhasil disimpan');
+      }
+
+      localStorage.setItem('aurad_bookmarks', JSON.stringify(state.bookmarks));
+      updateReaderBookmarkIcon();
+      updateSavedBadge();
+    }
+
+    function updateReaderBookmarkIcon() {
+      const btn = document.getElementById('readerBookmarkBtn');
+      const chap = AURAD_CHAPTERS[state.currentChapterIdx];
+      if (!btn || !chap) return;
+
+      const isSaved = state.bookmarks.includes(chap.id);
+      if (isSaved) {
+        btn.classList.add('text-gold-500', 'border-gold-400', 'bg-amber-50', 'dark:bg-amber-900/30');
+        btn.classList.remove('text-slate-500', 'dark:text-slate-300');
+      } else {
+        btn.classList.remove('text-gold-500', 'border-gold-400', 'bg-amber-50', 'dark:bg-amber-900/30');
+        btn.classList.add('text-slate-500', 'dark:text-slate-300');
+      }
+    }
+
+    function updateSavedBadge() {
+      const badge = document.getElementById('savedCountBadge');
+      if (badge) badge.textContent = state.bookmarks.length;
+    }
+
+    function renderSavedList() {
+      const container = document.getElementById('savedListContainer');
+      if (!container) return;
+
+      if (state.bookmarks.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-800/80 rounded-[22px] p-8 text-center border border-slate-100 dark:border-slate-700/80 space-y-2">
+            <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 mx-auto flex items-center justify-center text-slate-400">
+              <i data-lucide="bookmark" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Belum ada amalan tersimpan</p>
+            <p class="text-xs text-slate-400">Tekan ikon penanda (bookmark) saat membaca amalan untuk menyimpannya di sini.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const savedChapters = AURAD_CHAPTERS.filter(c => state.bookmarks.includes(c.id));
+      container.innerHTML = savedChapters.map(chap => {
+        const realIdx = AURAD_CHAPTERS.findIndex(c => c.id === chap.id);
+        return `
+          <div onclick="openChapter(${realIdx})" class="cursor-pointer bg-white dark:bg-slate-800/90 rounded-[20px] p-4 shadow-soft border border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3 transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-gold-600 dark:text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0">
+                ${chap.id}
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${chap.title}</h3>
+                <p class="font-amiri text-base text-gold-600 dark:text-gold-400 truncate" dir="rtl">${chap.arabicTitle}</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // TASBIH DIGITAL ENGINE
+    // =========================================================================
+    function openTasbihWithWirid(name, arabic, target) {
+      state.tasbih.name = name;
+      state.tasbih.arabic = arabic || 'سُبْحَانَ اللهِ';
+      state.tasbih.target = target;
+      state.tasbih.count = 0;
+      state.tasbih.rounds = 0;
+      saveTasbihState();
+      updateTasbihUI();
+      switchTab('tasbih');
+    }
+
+    function setTasbihPreset(name, arabic, target) {
+      openTasbihWithWirid(name, arabic, target);
+      showToast(`Wirid diatur: ${name} (${target}x)`);
+    }
+
+    function setTasbihTarget(target) {
+      state.tasbih.target = target;
+      state.tasbih.count = 0;
+      saveTasbihState();
+      updateTasbihUI();
+    }
+
+    function incrementTasbih() {
+      state.tasbih.count += 1;
+      if (navigator.vibrate) navigator.vibrate(25);
+
+      const btn = document.getElementById('tasbihTapBtn');
+      if (btn) {
+        btn.classList.remove('tap-animate');
+        void btn.offsetWidth;
+        btn.classList.add('tap-animate');
+      }
+
+      if (state.tasbih.count >= state.tasbih.target) {
+        state.tasbih.rounds += 1;
+        state.tasbih.count = 0;
+        if (navigator.vibrate) navigator.vibrate([70, 50, 70]);
+        showToast(`Alhamdulillah! Selesai 1 putaran (${state.tasbih.target}x)`);
+      }
+
+      saveTasbihState();
+      updateTasbihUI();
+    }
+
+    function resetTasbih() {
+      state.tasbih.count = 0;
+      state.tasbih.rounds = 0;
+      saveTasbihState();
+      updateTasbihUI();
+      showToast('Hitungan tasbih direset');
+    }
+
+    function saveTasbihState() {
+      localStorage.setItem('aurad_tasbih_count', state.tasbih.count.toString());
+      localStorage.setItem('aurad_tasbih_target', state.tasbih.target.toString());
+      localStorage.setItem('aurad_tasbih_rounds', state.tasbih.rounds.toString());
+      localStorage.setItem('aurad_tasbih_name', state.tasbih.name);
+      localStorage.setItem('aurad_tasbih_arabic', state.tasbih.arabic);
+    }
+
+    function updateTasbihUI() {
+      const countEl = document.getElementById('tasbihCountDisplay');
+      const targetEl = document.getElementById('tasbihTargetDisplay');
+      const roundsEl = document.getElementById('tasbihRounds');
+      const nameEl = document.getElementById('tasbihWiridName');
+      const arabEl = document.getElementById('tasbihWiridArabic');
+
+      if (countEl) countEl.textContent = state.tasbih.count;
+      if (targetEl) targetEl.textContent = state.tasbih.target;
+      if (roundsEl) roundsEl.textContent = state.tasbih.rounds;
+      if (nameEl) nameEl.textContent = state.tasbih.name;
+      if (arabEl) arabEl.textContent = state.tasbih.arabic;
+
+      document.querySelectorAll('.target-pill').forEach(pill => {
+        const t = parseInt(pill.getAttribute('data-target'), 10);
+        if (t === state.tasbih.target) {
+          pill.className = 'target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-royal-600 text-white';
+        } else {
+          pill.className = 'target-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+        }
+      });
+    }
+
+    // =========================================================================
+    // AL-QUR'AN DIGITAL (114 SURAH + TERJEMAHAN INDONESIA)
+    // =========================================================================
+    const RELATED_DOA_MAP = {
+      18: { chapIdx: 1, title: "Doa Setelah Membaca Surah Al-Kahfi" },
+      36: { chapIdx: 2, title: "Doa Setelah Membaca Surah Yasin" },
+      56: { chapIdx: 3, title: "Doa Setelah Membaca Surah Al-Waqi'ah" }
+    };
+
+    async function loadSurahList() {
+      const container = document.getElementById('quranSurahListContainer');
+      if (!container) return;
+
+      try {
+        const res = await fetch('https://equran.id/api/v2/surat');
+        const json = await res.json();
+        if (json && json.data) {
+          state.quran.surahs = json.data;
+          renderSurahList(state.quran.surahs);
+          return;
+        }
+      } catch (e) {
+        // Fallback ke API Al-Qur'an Cloud jika eQuran.id sedang tidak terjangkau
+      }
+
+      try {
+        const res2 = await fetch('https://api.alquran.cloud/v1/surah');
+        const json2 = await res2.json();
+        if (json2 && json2.data) {
+          state.quran.surahs = json2.data.map(s => ({
+            nomor: s.number,
+            nama: s.name,
+            namaLatin: s.englishName,
+            jumlahAyat: s.numberOfAyahs,
+            tempatTurun: s.revelationType === 'Meccan' ? 'Makkiyah' : 'Madaniyah',
+            arti: s.englishNameTranslation
+          }));
+          renderSurahList(state.quran.surahs);
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-rose-500">Gagal memuat daftar surah. Periksa koneksi internet Anda.</div>`;
+      }
+    }
+
+    function renderSurahList(list) {
+      const container = document.getElementById('quranSurahListContainer');
+      if (!container) return;
+
+      if (!list || list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Surah tidak ditemukan.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(s => `
+        <div onclick="openSurah(${s.nomor})" class="cursor-pointer bg-white dark:bg-slate-800/90 hover:bg-royal-50/40 dark:hover:bg-slate-800 rounded-[18px] p-3.5 shadow-soft border border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${s.nomor}
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${s.namaLatin}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${s.arti} • ${s.jumlahAyat} Ayat</p>
+            </div>
+          </div>
+          <p class="font-amiri text-xl text-royal-700 dark:text-gold-400 font-bold shrink-0" dir="rtl">${s.nama}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterSurahList(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        renderSurahList(state.quran.surahs);
+        return;
+      }
+      const filtered = state.quran.surahs.filter(s =>
+        s.nomor.toString() === q ||
+        s.namaLatin.toLowerCase().includes(q) ||
+        s.arti.toLowerCase().includes(q)
+      );
+      renderSurahList(filtered);
+    }
+
+    function showQuranListView() {
+      state.quran.isReadingSurah = false;
+      document.getElementById('quranListView').classList.remove('hidden');
+      document.getElementById('quranReaderView').classList.add('hidden');
+      const leftIcon = document.getElementById('headerLeftIcon');
+      if (leftIcon) {
+        leftIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+    }
+
+    async function openSurah(nomor) {
+      state.quran.currentSurahNumber = nomor;
+      state.quran.isReadingSurah = true;
+
+      if (state.currentTab !== 'quran') {
+        switchTab('quran');
+      }
+
+      document.getElementById('quranListView').classList.add('hidden');
+      document.getElementById('quranReaderView').classList.remove('hidden');
+
+      const leftIcon = document.getElementById('headerLeftIcon');
+      if (leftIcon) {
+        leftIcon.setAttribute('data-lucide', 'arrow-left');
+        lucide.createIcons();
+      }
+
+      const ayatContainer = document.getElementById('quranAyatContainer');
+      ayatContainer.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">Memuat ayat-ayat suci Al-Qur'an...</div>`;
+
+      // Related Doa Banner (Al-Kahfi, Yasin, Al-Waqi'ah)
+      const doaBanner = document.getElementById('surahRelatedDoaBanner');
+      if (RELATED_DOA_MAP[nomor]) {
+        const info = RELATED_DOA_MAP[nomor];
+        document.getElementById('surahRelatedDoaTitle').textContent = info.title;
+        document.getElementById('surahRelatedDoaBtn').onclick = () => openChapter(info.chapIdx);
+        doaBanner.classList.remove('hidden');
+      } else {
+        doaBanner.classList.add('hidden');
+      }
+
+      // Bismillah Banner (hide for Surah 1 Al-Fatihah and Surah 9 At-Taubah)
+      const bismillahBanner = document.getElementById('surahBismillahBanner');
+      if (nomor === 1 || nomor === 9) {
+        bismillahBanner.classList.add('hidden');
+      } else {
+        bismillahBanner.classList.remove('hidden');
+      }
+
+      document.getElementById('prevSurahBtn').disabled = nomor <= 1;
+      document.getElementById('nextSurahBtn').disabled = nomor >= 114;
+
+      if (state.quran.cache[nomor]) {
+        renderSurahDetail(state.quran.cache[nomor]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
+        const json = await res.json();
+        if (json && json.data) {
+          state.quran.cache[nomor] = json.data;
+          renderSurahDetail(json.data);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      } catch (e) {
+        // Fallback ke API Al-Qur'an Cloud
+      }
+
+      try {
+        const [arRes, idRes] = await Promise.all([
+          fetch(`https://api.alquran.cloud/v1/surah/${nomor}/quran-uthmani`),
+          fetch(`https://api.alquran.cloud/v1/surah/${nomor}/id.indonesian`)
+        ]);
+        const arJson = await arRes.json();
+        const idJson = await idRes.json();
+        if (arJson.data && idJson.data) {
+          const mapped = {
+            nomor: arJson.data.number,
+            nama: arJson.data.name,
+            namaLatin: arJson.data.englishName,
+            arti: arJson.data.englishNameTranslation,
+            jumlahAyat: arJson.data.numberOfAyahs,
+            tempatTurun: arJson.data.revelationType === 'Meccan' ? 'Makkiyah' : 'Madaniyah',
+            ayat: arJson.data.ayahs.map((a, idx) => ({
+              nomorAyat: a.numberInSurah,
+              teksArab: a.text,
+              teksIndonesia: idJson.data.ayahs[idx] ? idJson.data.ayahs[idx].text : ''
+            }))
+          };
+          state.quran.cache[nomor] = mapped;
+          renderSurahDetail(mapped);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } catch (err) {
+        ayatContainer.innerHTML = `<div class="text-center py-10 text-xs text-rose-500">Gagal memuat surah. Silakan coba lagi.</div>`;
+      }
+    }
+
+    function renderSurahDetail(data) {
+      document.getElementById('surahMetaBadge').textContent = `${data.tempatTurun} • ${data.jumlahAyat} Ayat`;
+      document.getElementById('surahTitleLatin').textContent = `${data.nomor}. ${data.namaLatin}`;
+      document.getElementById('surahTitleMeaning').textContent = data.arti;
+      document.getElementById('surahTitleArabic').textContent = data.nama;
+
+      updateQuranTransToggleUI();
+
+      const ayatContainer = document.getElementById('quranAyatContainer');
+      ayatContainer.innerHTML = data.ayat.map((a, idx) => `
+        <div class="bg-white dark:bg-slate-800/95 rounded-[20px] p-4 sm:p-5 shadow-soft border border-slate-100 dark:border-slate-700/80 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700/70">
+            <span class="px-2.5 py-0.5 rounded-full bg-royal-50 dark:bg-royal-900/40 text-royal-600 dark:text-royal-300 text-xs font-extrabold">${data.nomor}:${a.nomorAyat}</span>
+            <button onclick="copyQuranAyat(${data.nomor}, ${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-royal-600 transition" title="Salin Ayat">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <p class="arabic-text text-slate-900 dark:text-white" dir="rtl">${a.teksArab} <span class="text-gold-600 dark:text-gold-400 text-lg">﴿${toArabicDigits(a.nomorAyat)}﴾</span></p>
+          ${state.quran.showTranslation ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-700/70">${a.teksIndonesia}</p>` : ''}
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function toArabicDigits(num) {
+      const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return num.toString().replace(/\d/g, d => digits[d]);
+    }
+
+    function toggleQuranTranslation() {
+      state.quran.showTranslation = !state.quran.showTranslation;
+      localStorage.setItem('aurad_quran_trans', state.quran.showTranslation.toString());
+      updateQuranTransToggleUI();
+      const surah = state.quran.cache[state.quran.currentSurahNumber];
+      if (surah) renderSurahDetail(surah);
+    }
+
+    function updateQuranTransToggleUI() {
+      const label = document.getElementById('toggleTransLabel');
+      if (label) {
+        label.textContent = state.quran.showTranslation ? 'Terjemahan: Aktif' : 'Terjemahan: Sembunyi';
+      }
+    }
+
+    function copyQuranAyat(surahNo, ayatIdx) {
+      const surah = state.quran.cache[surahNo];
+      if (!surah) return;
+      const a = surah.ayat[ayatIdx];
+      copyPlainText(`${a.teksArab}\n"${a.teksIndonesia}" (QS. ${surah.namaLatin}: ${a.nomorAyat})`, 'Ayat berhasil disalin');
+    }
+
+    function navigateSurah(delta) {
+      const next = state.quran.currentSurahNumber + delta;
+      if (next >= 1 && next <= 114) {
+        openSurah(next);
+      }
+    }
+
+    // =========================================================================
+    // SEARCH MODAL
+    // =========================================================================
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function handleSearchInput(query) {
+      const container = document.getElementById('searchResultsList');
+      const q = query.trim().toLowerCase();
+
+      if (!q) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Ketik kata kunci seperti <em>Fatihah, Kahfi, Dhuha, Asyura, Safar, Mars</em>...</p>`;
+        return;
+      }
+
+      const matches = AURAD_CHAPTERS.filter(chap => {
+        const inTitle = chap.title.toLowerCase().includes(q) || chap.subtitle.toLowerCase().includes(q) || chap.arabicTitle.includes(q);
+        const inBlocks = chap.blocks.some(b =>
+          (b.label && b.label.toLowerCase().includes(q)) ||
+          (b.arabic && b.arabic.includes(q)) ||
+          (b.lyrics && b.lyrics.toLowerCase().includes(q))
+        );
+        return inTitle || inBlocks;
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Tidak ditemukan amalan dengan kata kunci tersebut.</p>`;
+        return;
+      }
+
+      container.innerHTML = matches.map(chap => {
+        const realIdx = AURAD_CHAPTERS.findIndex(c => c.id === chap.id);
+        return `
+          <div onclick="closeSearchModal(); openChapter(${realIdx})" class="cursor-pointer p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/60 hover:bg-royal-50 dark:hover:bg-slate-700 transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${chap.id}. ${chap.title}</p>
+              <p class="font-amiri text-sm text-gold-600 dark:text-gold-400 truncate" dir="rtl">${chap.arabicTitle}</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-royal-600 shrink-0"></i>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // DISPLAY & THEME SETTINGS (DARK MODE, ARABIC FONT & SIZE)
+    // =========================================================================
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      localStorage.setItem('aurad_dark_mode', state.darkMode.toString());
+      applyTheme();
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.darkMode) {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+
+      const leftIcon = document.getElementById('headerLeftIcon');
+      if (leftIcon && state.currentTab !== 'reader' && !(state.currentTab === 'quran' && state.quran.isReadingSurah)) {
+        leftIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+    }
+
+    function setArabicSize(sizeKey) {
+      state.arabicSize = sizeKey;
+      localStorage.setItem('aurad_arab_size', sizeKey);
+      applyArabicSettings();
+    }
+
+    function stepFontSize(delta) {
+      const order = ['sm', 'md', 'lg', 'xl'];
+      let nextIdx = order.indexOf(state.arabicSize) + delta;
+      if (nextIdx < 0) nextIdx = 0;
+      if (nextIdx >= order.length) nextIdx = order.length - 1;
+      setArabicSize(order[nextIdx]);
+      const labels = { sm: 'Kecil', md: 'Sedang', lg: 'Besar', xl: 'Ekstra Besar' };
+      showToast(`Ukuran huruf Arab: ${labels[order[nextIdx]]}`);
+    }
+
+    function setArabicFont(fontKey) {
+      state.arabicFont = fontKey;
+      localStorage.setItem('aurad_arab_font', fontKey);
+      applyArabicSettings();
+    }
+
+    function applyArabicSettings() {
+      const body = document.body;
+      body.classList.remove('arab-size-sm', 'arab-size-md', 'arab-size-lg', 'arab-size-xl');
+      body.classList.add(`arab-size-${state.arabicSize}`);
+
+      body.classList.remove('font-style-amiri', 'font-style-scheherazade');
+      body.classList.add(`font-style-${state.arabicFont}`);
+
+      const labels = { sm: 'Kecil', md: 'Sedang', lg: 'Besar', xl: 'Ekstra' };
+      const sizeLabelEl = document.getElementById('fontSizeLabel');
+      if (sizeLabelEl) sizeLabelEl.textContent = labels[state.arabicSize] || 'Sedang';
+
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        if (btn.getAttribute('data-size') === state.arabicSize) {
+          btn.className = 'size-btn py-2.5 rounded-xl text-xs font-bold bg-royal-600 text-white border border-royal-600';
+        } else {
+          btn.className = 'size-btn py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
+        }
+      });
+
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        if (btn.getAttribute('data-font') === state.arabicFont) {
+          btn.className = 'font-btn p-3 rounded-xl border-2 border-royal-600 bg-royal-50/50 dark:bg-royal-900/20 text-left';
+        } else {
+          btn.className = 'font-btn p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left';
+        }
+      });
+    }
+
+    // =========================================================================
+    // CLIPBOARD & TOAST HELPER
+    // =========================================================================
+    function copyPlainText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(successMsg || 'Teks berhasil disalin');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2100);
+    }
+  </script>
+</body>
+</html>
